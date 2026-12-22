@@ -1,0 +1,17 @@
+{
+  "kind": "note",
+  "module": "上下文管理",
+  "topic": "上下文压缩",
+  "issue": "如何降低长任务的输入消耗？",
+  "title": "工具任务中，平均输入减少后仍能维持通过率",
+  "version": "v1.3",
+  "result": "平均输入从 25k 降至 19k，通过 14 题变为通过 15 题。",
+  "limit": "演示数据，仅包含本组 20 道工具题。",
+  "rounds": [
+    {"dataset": "工具任务集 A", "condition": "M1", "metric": "14/20 · 25k", "report": "DEMO-A1"},
+    {"dataset": "工具任务集 A", "condition": "M1", "metric": "15/20 · 19k", "report": "DEMO-A2"}
+  ],
+  "baseline": 1,
+  "final": 2,
+  "adopt": 2
+}

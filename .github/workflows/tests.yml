@@ -1,0 +1,27 @@
+name: Harness Lab 工具测试
+on:
+  push:
+    branches: [main]
+    paths:
+      - "harness_lab/**"
+      - "tests/**"
+      - "templates/**"
+      - "examples/**"
+      - "map.json"
+      - "rules.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -B -m unittest discover -s tests -v
