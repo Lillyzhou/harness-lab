@@ -1,11 +1,15 @@
 name: Harness Lab 工具测试
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
       - "harness_lab/**"
       - "tests/**"
       - "templates/**"
+      - "web/**"
+      - "team.json"
       - "examples/**"
       - "map.json"
       - "rules.json"
@@ -15,6 +19,9 @@ permissions:
   contents: read
 jobs:
   cli:
+    strategy:
+      matrix:
+        python: ["3.9", "3.11"]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,5 +30,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
+      - name: 验证当前分支能生成团队浏览页
+        run: python -B -m harness_lab.site --repo "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/preview"

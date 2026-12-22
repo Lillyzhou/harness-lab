@@ -1,0 +1,35 @@
+name: 更新团队浏览页
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: harness-team-view
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: 生成 GitHub 阅读目录与离线交互网页
+        run: python -B -m harness_lab.site --repo "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/team-site"
+      - name: 将生成结果推送到私有仓库的浏览分支
+        run: python -B -m harness_lab.publish "$RUNNER_TEMP/team-site"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HARNESS_REVIEWERS: ${{ vars.HARNESS_REVIEWERS }}

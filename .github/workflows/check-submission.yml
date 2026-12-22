@@ -2,10 +2,8 @@ name: Harness Lab 投稿校验
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "members/**"
-      - "knowledge/**"
+    # 每个 PR 都产生检查结果。是否为纯维护变更由基线脚本判定。
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 
 permissions:
   contents: read
@@ -16,17 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: 检出公共仓库基线
+      - name: 检出当前默认分支的可信基线
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: refs/heads/${{ github.event.repository.default_branch }}
           fetch-depth: 0
       - name: 仅读取投稿分支的 Git 对象
         env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
+          git merge-base --is-ancestor "$PR_BASE" HEAD
           git fetch --no-tags --no-recurse-submodules origin "refs/pull/$PR_NUMBER/head"
           test "$(git rev-parse FETCH_HEAD)" = "$PR_HEAD"
-          python3 -B harness_lab/check_submission.py --author "$PR_AUTHOR" --head "$PR_HEAD"
+          python3 -B harness_lab/check_submission.py --author "$PR_AUTHOR" --head "$PR_HEAD" --allow-maintenance

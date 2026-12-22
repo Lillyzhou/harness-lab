@@ -1,0 +1,16 @@
+{
+  "kind": "report",
+  "report_id": "DEMO-B2",
+  "module": "上下文管理",
+  "topic": "上下文压缩",
+  "issue": "如何降低长任务的输入消耗？",
+  "version": "v1.4",
+  "rounds": [
+    {"dataset": "工具任务集 B", "condition": "模型 M2", "metric": "12/20 · 25k Token", "report": "DEMO-B1"},
+    {"dataset": "工具任务集 B", "condition": "模型 M2", "metric": "14/20 · 19k Token", "report": "DEMO-B2"}
+  ],
+  "baseline": 1,
+  "final": 2,
+  "adopt": 2,
+  "result": "通过率从 60% 升至 70%，输入用量从 25k 降至 19k Token，减少 24%。"
+}
