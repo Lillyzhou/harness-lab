@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,7 +24,7 @@ class SubmissionTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name)
-        for name in ("map.json", "rules.json"):
+        for name in ("map.json", "rules.json", "team.json"):
             shutil.copy(ROOT / name, self.repo)
         shutil.copytree(ROOT / "templates", self.repo / "templates")
         self.git("init", "-q", "-b", "base")
@@ -44,16 +45,69 @@ class SubmissionTest(unittest.TestCase):
         file.parent.mkdir(exist_ok=True, parents=True)
         file.write_text(json.dumps(data), encoding="utf-8")
 
-    def check(self, author="Alice", *, ok=True, allow_maintenance=True):
+    def check(self, author="Alice", *, ok=True, allow_maintenance=True, pr=None, bot=""):
+        event = self.repo / ".git/event.json"
+        if pr:
+            event.write_text(json.dumps({"pull_request": pr}), encoding="utf-8")
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / "harness_lab/check_submission.py"),
              "--author", author, "--head", "candidate",
+             *(["--event", str(event)] if pr else []),
              *(["--allow-maintenance"] if allow_maintenance else [])],
             cwd=self.repo, text=True, capture_output=True,
+            env=dict(os.environ, GITHUB_REPOSITORY="team/lab", HARNESS_APP_BOT=bot),
         )
         self.assertEqual(result.returncode, 0 if ok else 1, result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         return result.stdout if ok else result.stderr
+
+    def test_web_submission_checks_trusted_repo_branch_ticket_and_member(self):
+        bot = "lab[bot]"
+        repo = dict(full_name="team/lab", private=True)
+        ticket = "EXP-20261223-a0b1c2d3"
+        head = dict(ref=f"web/yangyz/{ticket}", repo=repo)
+        pr = dict(user=dict(login=bot, type="Bot"), base=dict(repo=repo), head=head)
+        path = f"members/yangyz/experiences/{ticket}.json"
+        self.write(path, NOTE)
+        self.commit()
+        self.git("switch", "-q", "base")
+        self.assertIn("校验通过", self.check(bot, bot=bot, pr=pr))
+        self.assertIn("未授权", self.check(bot, pr=pr, ok=False))
+        self.assertIn("未授权", self.check(bot, bot="other[bot]", pr=pr, ok=False))
+        self.assertIn("未授权", self.check(bot, bot=bot, ok=False))
+        for bad in (
+            dict(pr, user=dict(login=bot, type="User")),
+            dict(pr, head=dict(head, repo={"full_name": "fork/lab"})),
+            dict(pr, head=dict(head, repo=None)),
+            dict(pr, base=dict(repo=dict(repo, private=False))),
+            dict(pr, head=dict(head, ref=f"web/dengs/{ticket}")),
+            dict(pr, head=dict(head, ref=f"web/yangyz/{ticket[:-1]}4")),
+            dict(pr, head=dict(head, ref=f"web/yangyz/{ticket}/extra")),
+        ):
+            with self.subTest(pr=bad):
+                self.check(bot, bot=bot, pr=bad, ok=False)
+        self.write("team.json", {"members": {"dengs": "dengs"}})
+        self.commit()
+        self.assertIn("名单", self.check(bot, bot=bot, pr=pr, ok=False))
+
+    def test_bot_can_add_but_not_rewrite_knowledge(self):
+        bot = "lab[bot]"
+        repo = dict(full_name="team/lab", private=True)
+        ticket = "KN-20261223-a0b1c2d3"
+        pr = dict(user=dict(login=bot, type="Bot"), base=dict(repo=repo),
+                  head=dict(ref=f"web/dengs/{ticket}", repo=repo))
+        path = f"knowledge/dengs/{ticket}.json"
+        book = dict(kind="library", title="技术记录", type="技术分享", idea="评测指标")
+        self.write(path, book)
+        self.commit()
+        self.git("switch", "-q", "base")
+        self.assertIn("人工审核", self.check(bot, bot=bot, pr=pr))
+        self.git("merge", "--ff-only", "-q", "candidate")
+        self.git("switch", "-q", "candidate")
+        self.write(path, dict(book, title="修改"))
+        self.commit()
+        self.git("switch", "-q", "base")
+        self.assertIn("新增", self.check(bot, bot=bot, pr=pr, ok=False))
 
     def test_maintenance_is_explicit_and_cannot_include_submissions(self):
         self.write("rules.json", {"min_rounds": 1, "max_title": 80})

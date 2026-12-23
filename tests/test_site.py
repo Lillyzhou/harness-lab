@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -66,6 +67,34 @@ class SiteTests(unittest.TestCase):
                         [good, dict(good, state="DISMISSED")], [good, dict(good, state="CHANGES_REQUESTED")],
                         [dict(good, submitted_at="2026-04-01")], [dict(good, commit_id="stale")]):
             self.assertFalse(approved(pr, reviews, trusted))
+
+    @patch.dict(os.environ, HARNESS_APP_BOT="lab[bot]", HARNESS_REVIEWERS="alice,review[bot]")
+    @patch("harness_lab.approval._pages")
+    def test_web_publication_requires_human_review_and_same_attribution(self, pages):
+        ticket = "EXP-20261223-a0b1c2d3"
+        path = f"members/alice/experiences/{ticket}.json"
+        head = self.merge(self.head, path, load_json(ROOT / "examples/note.json"), "lab[bot]")
+        output = self.snapshot(head, "web")
+        prs, files, reviews = self.api("lab[bot]", path, head)
+        pr = prs[0]
+        pr["user"]["type"] = "Bot"
+        pr["base"]["repo"]["private"] = True
+        pr["head"].update(ref=f"web/alice/{ticket}", repo=pr["base"]["repo"])
+        for reviewer in (dict(login="alice", type="User"), dict(login="review[bot]", type="Bot")):
+            pages.side_effect = [prs, files, [dict(reviews[0], user=reviewer)]]
+            with self.assertRaisesRegex(ValueError, "有效批准"):
+                publish(self.repo, output, "team/lab")
+        pages.side_effect = [prs, [dict(files[0], status="modified")], reviews]
+        with self.assertRaisesRegex(ValueError, "新增"):
+            publish(self.repo, output, "team/lab")
+        wrong = dict(pr, head=dict(pr["head"], ref=f"web/bob/{ticket}"))
+        pages.side_effect = [[wrong], files, reviews]
+        with self.assertRaisesRegex(ValueError, "名单"):
+            publish(self.repo, output, "team/lab")
+        self.assertIsNone(remote_tip(self.repo, BRANCH))
+        pages.side_effect = [prs, files, reviews]
+        publish(self.repo, output, "team/lab")
+        self.assertIn("成员甲", git(self.remote, "show", f"{BRANCH}:people/alice.md"))
 
     @patch("harness_lab.approval._pages")
     def test_team_publication_across_two_merges(self, pages):

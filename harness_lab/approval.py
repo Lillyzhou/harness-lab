@@ -2,6 +2,7 @@
 import json
 import re
 
+from .check_submission import submission_owner
 from .entries import BOOK_PATH, NOTE_PATH, load_json, validate
 from .repository import git, run
 
@@ -17,7 +18,7 @@ def approved(pr, reviews, reviewers):
     author = pr["user"]["login"].lower()
     for review in reviews:
         actor = (review.get("user") or {}).get("login", "").lower()
-        if actor == author or actor not in reviewers:
+        if actor == author or actor not in reviewers or (review.get("user") or {}).get("type") == "Bot":
             continue
         if review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
             decisions[actor] = (review["state"] == "APPROVED"
@@ -41,8 +42,7 @@ def verify_changes(repo, slug, previous, reviewers):
         change = git(repo, "log", "-1", "--first-parent", "--format=%H", "--", path)
         prs = _pages(repo, f"{endpoint}/commits/{change}/pulls")
         pr = next((p for p in prs if p.get("merged_at") and p["merge_commit_sha"] == change
-                   and p["base"]["ref"] == "main" and p["base"]["repo"]["full_name"].lower() == slug.lower()
-                   and p["user"]["login"] == match[1]), None)
+                   and p["base"]["ref"] == "main" and p["base"]["repo"]["full_name"].lower() == slug.lower()), None)
         if not pr:
             raise ValueError(f"找不到作者与合并版本均匹配的投稿 PR，请检查 {path}")
         url = f"{endpoint}/pulls/{pr['number']}"
@@ -51,6 +51,9 @@ def verify_changes(repo, slug, previous, reviewers):
                 or changed[0]["status"] not in ("added", "modified")
                 or changed[0]["sha"] != git(repo, "rev-parse", f"HEAD:{path}")):
             raise ValueError(f"PR #{pr['number']} 必须只含这一条记录，合并时不可改写其内容。")
-        if not approved(pr, _pages(repo, url + "/reviews"), reviewers):
+        member = submission_owner(repo, slug, pr, path, added=changed[0]["status"] == "added")
+        if member != match[1]:
+            raise ValueError(f"PR #{pr['number']} 的作者与投稿目录不一致。")
+        if not approved(pr, _pages(repo, url + "/reviews"), reviewers - {member.lower()}):
             raise ValueError(f"PR #{pr['number']} 的最终版本未找到合并前的有效批准，已停止发布。")
         print(f"PR #{pr['number']} 审核与文件一致。")

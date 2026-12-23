@@ -33,3 +33,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HARNESS_REVIEWERS: ${{ vars.HARNESS_REVIEWERS }}
+          HARNESS_APP_BOT: ${{ vars.HARNESS_APP_BOT }}
