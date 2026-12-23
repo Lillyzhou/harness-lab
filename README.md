@@ -1,59 +1,102 @@
 # Harness Lab
 
-每次提交一条实践经验或一条公共知识。成员使用 GitHub 账号投稿，工具先同步技术地图、模板和规则，再生成草稿。提交时只推送预览中的一份 JSON，仓库管理员在 GitHub 审核和合并。无需 Coding Agent。
+**[打开团队技术地图、成员经验池和公共知识库](https://github.com/Lillyzhou/harness-lab/tree/codex/team-view)**
 
-## 先在本机体验
+用有仓库读取权限的 GitHub 账号打开链接，可直接阅读团队内容。需要交互浏览时，下载该分支的 `index.html`，在浏览器中打开。网页包含团队数据，请勿公开转发。
 
-使用 Python 3.11+、Git 2.38+。在仓库根目录运行，无需安装依赖或登录 GitHub。
+首次将生成工作流合入 `main` 并成功运行后，才会出现 `codex/team-view` 分支。后续投稿经过人审并合并，发布检查通过后才会更新。这个入口使用私有仓库，无需公开 GitHub Pages。已下载的文件是快照，查看最新内容请重新下载或运行 `./harness-lab site`。
 
-~~~bash
-./harness-lab --demo init --name "你的姓名"
-./harness-lab --demo new experience --rounds examples/rounds.tsv
-./harness-lab --demo submit --dry-run
-./harness-lab --demo submit
-./harness-lab --demo review
-./harness-lab --demo status
-~~~
+## 第一次投稿
 
-选「上下文管理」→「上下文压缩」，可以看到一条演示实践。选「补充已有问题」，选择问题和关联版本，再确认基线、最终轮次，填写结论和实测变化。具体方案和适用边界可以留空。是否采用由成员决定，0 表示未采用。
-
-演练使用独立的本地 Git 远端和模拟身份 @demo，保存在 `~/.harness-lab/demo`。演练提交后可扮演审核人合并，再次投稿就能选择修订自己的记录。演练内容不会上传到团队仓库。
-
-## 正式使用
-
-首次使用需要此私有仓库的分支写入权限，并登录 GitHub CLI。仓库根目录下可直接使用 `./harness-lab`，也可用 `uv tool install .` 或 `pipx install .` 安装后从任意项目运行。
+准备 Python 3.9+、Git 2.38+ 和 GitHub CLI（`gh`）。请管理员授予仓库投稿分支的写入权限。登录时选择 HTTPS，并允许 Git 使用 GitHub 凭据。无需安装其他 Python 依赖或 Coding Agent。
 
 ~~~bash
 gh auth login
-harness-lab init --name "你的姓名"
-harness-lab new experience
-harness-lab submit --dry-run
-harness-lab submit
-harness-lab status
+gh repo clone Lillyzhou/harness-lab
+cd harness-lab
+./harness-lab init
 ~~~
 
-- `init` 只做一次。姓名仅用于本机显示，GitHub 登录名决定投稿路径。默认连接 `Lillyzhou/harness-lab` 的默认分支。可用 `--repo 账号/仓库名` 指定采用同一结构的仓库。
-- `new experience` 会列出该技术点的已有问题和实验，可补充、复现、修订自己的记录或新建问题。提交时记录技术点、问题、版本、结论、实测变化和评测依据。
-- `new knowledge` 提交独立知识资料，最多一个标签。公共知识需要管理员人工审核后合并。
-- `submit [草稿编号]` 展示完整内容，确认后推送到单独分支并创建草稿 PR。在 GitHub 标为可评审后交给负责人。想直接发起评审，首次提交时加 `--ready`。推送后的草稿 PR 和分支对有仓库读取权限的人可见。请提前去掉敏感内容及带有访问凭据的链接。
-- `status` 查看草稿、PR 链接和进度。需修改时运行 `edit 123` 和 `submit 123`，123 替换成实际的 PR 号，也可以使用草稿编号。编辑器取自 VISUAL 或 EDITOR，默认 vi。提交中断可重复执行同一条 submit。已合并的记录用 new experience 中的「修订我的经验」修改。
-- `sync` 单独检查更新。创建时自动同步，提交时再次检查；未联网可以基于已有缓存保存草稿。副本有改动、本地历史分叉或同条经验发生冲突时停止，不覆盖文件。模板和规则随同步更新。工具代码更新后需更新本地源码或重新安装。
+已有源码就进入仓库目录。初始化只需一次，姓名直接回车即可使用 GitHub 登录名。初始化时的姓名仅用于本机显示。
 
-## 导入实验
-
-[四列 TSV](examples/rounds.tsv) 的列依次为数据集、评测条件、指标结果和报告 ID 或 URL。可把具体方案放在第一列，形成五列。命令行可逐行输入，也可以加载文件。
+### 1. 记录一次实践
 
 ~~~bash
-harness-lab new experience --rounds ./rounds.tsv
-harness-lab new experience --from-json ./my-experience.json
-harness-lab new knowledge --from-json ./my-knowledge.json
+./harness-lab new experience
 ~~~
 
-示例参见 [经验](examples/note.json) 与 [知识](examples/knowledge.json)。草稿和合并记录沿用技术地图网页的 JSON 导入字段。可选的 `baseline`、`final` 和 `adopt` 从 1 开始，`adopt: 0` 表示未采用，`ref` 为同技术点原始经验的仓库相对路径。校验只检查格式和引用关系，评测平台未接入。报告有效性和业务结论仍需核实。
+正式投稿默认手填，等同于 `./harness-lab new experience --manual`。无需评测平台或报告编号。
 
-## 维护与审核
+1. 选择实际改动的模块、技术点，关联已有技术问题或新建问题。也可选择「复现或迁移」。
+2. 填写 Harness 版本，按 `数据集 | 评测条件 | 实测指标` 每轮一行录入真实结果，空行结束。多轮时核对基线轮和最终轮，确认或修改自动整理的实测变化。
+3. 必填「实践结论」和「经验与反思」。说清发现了什么、下次怎么做。「技术方案」和「适用边界」可跳过。选择实际采用的轮次，未采用填 `0`。
 
-- [地图](map.json)、[模板](templates)、[规则](rules.json) 由管理员维护。个人经验位于 `members/<GitHub登录名>/experiences/`，知识位于 `knowledge/<GitHub登录名>/`。工具从主分支已合并的文件读取公共数据。示例只放在 examples/。
-- [PR 校验](.github/workflows/check-submission.yml) 用基线脚本读取候选文件，检查作者、单文件范围、记录结构、重复、技术点、报告格式和并发修改。技术方案选填。代码维护和数据投稿请分开提 PR。
-- 工作流只读，不代替管理员批准。仓库级的强制人审、阻止直接推送和自动合并须按团队权限另行配置。当前不自动合并或部署网页。
-- 本机配置、独立副本、草稿及状态默认保存在 `~/.harness-lab`，可用环境变量 `HARNESS_LAB_HOME` 指定另一工作目录。不要在工具管理的 repository/ 中手改文件。开发时运行 `python3 -B -m unittest discover -s tests -v`。
+**分享论文、博客或技术分享**时，改用 `./harness-lab new knowledge`。填写标题、资料类型、来源和分享理由，最多选一个标签。技术分享可省略链接。资料经人工审核合并后单独进入公共知识库。
+
+### 2. 预览并交给负责人
+
+~~~bash
+./harness-lab submit --dry-run
+./harness-lab submit --ready
+./harness-lab status
+~~~
+
+- `new` 先检查仓库更新，只保存本地草稿。`--dry-run` 再次同步并展示完整内容，不推送。请提前删除敏感数据、个人信息和带访问凭据的链接。
+- `submit --ready` 经确认后将这一条 JSON 推到独立分支，首次创建可评审的 Pull Request（PR）。若想先建草稿 PR，改用 `./harness-lab submit`，准备好后在 GitHub 点 **Ready for review**。草稿 PR 也对仓库读者可见。
+- `status` 查看草稿编号、PR 链接和进度。提交中断可重试原命令。
+
+需要修改时，将 `123` 换为 PR 号或草稿编号。编辑器使用 `VISUAL`、`EDITOR` 或默认的 `vi`。
+
+~~~bash
+./harness-lab edit 123
+./harness-lab submit 123 --dry-run
+./harness-lab submit 123
+~~~
+
+### 3. 合并后查看
+
+负责人在 GitHub 审核并合并后，经验会出现在个人经验池和公共技术地图的对应技术点。可以通过上方团队入口查看，也可以在本机生成交互网页。
+
+~~~bash
+./harness-lab site
+~~~
+
+该命令同步最新已发布的数据，生成 `~/.harness-lab/site/index.html`，用浏览器打开终端中显示的地址。已合并经验需要更正时，再运行 `./harness-lab new experience`，选回原技术点和「修订我的经验」。
+
+## 已有表格或写好的经验
+
+复制 [三列 TSV 示例](examples/manual-rounds.tsv) 和 [Markdown 空白模板](templates/experience.md)，用自己的真实数据替换示例，保留模板的二级标题。参见 [填写示例](examples/experience.md)。两种文件可以单独使用，也可以一起导入。
+
+~~~bash
+./harness-lab new experience --rounds ./rounds.tsv --from-md ./experience.md
+~~~
+
+- TSV 每列用制表符分开。第 4 列可附报告编号或链接，参见[四列示例](examples/rounds.tsv)。使用 5 列时首列为技术方案，末列为报告，可留空。
+- Markdown 只提供四项经验文字。已有草稿可用 `./harness-lab edit 草稿编号 --from-md ./experience.md` 更新，选填项留空会保留原值。确认投稿时只推送整理好的 JSON。
+- 可选用 `./harness-lab new experience --report ./report.json` 导入[本地结构化报告](examples/reports/DEMO-B2.json)，也可与 `--from-md` 合用。报告中每轮需有编号或链接。按 ID 导入只会查找 `~/.harness-lab/reports/<报告ID>.json`，不访问线上评测平台。
+- 已有完整记录可用 `./harness-lab new experience --from-json ./my-experience.json` 或 `./harness-lab new knowledge --from-json ./my-knowledge.json`。参见[经验 JSON](examples/note.json) 与[知识 JSON](examples/knowledge.json)。
+
+## 仅在本机演练
+
+在源码目录运行。已初始化演练目录的成员跳过第一行。按提示填写实践经验，也可在第二行改用 `--manual` 代替 `--report DEMO-B2`。
+
+~~~bash
+./harness-lab --demo init
+./harness-lab --demo new experience --report DEMO-B2
+./harness-lab --demo submit --dry-run
+./harness-lab --demo submit
+./harness-lab --demo review
+./harness-lab --demo site
+~~~
+
+演练使用 `~/.harness-lab/demo` 下的独立仓库，可自行模拟审核和合并，全程不向 GitHub 发送数据。已关联旧版原型的成员仍可用 `./harness-lab --demo sync --map "/实际路径/Harness Lab 技术地图.html"` 更新原型。
+
+## 管理员与审核人
+
+1. **先安排审核人。** 个人仓库默认认可仓库所有者的批准。要让其他负责人参与，在 GitHub 的 Settings → Secrets and variables → Actions → Variables 添加仓库变量 `HARNESS_REVIEWERS`，值为逗号分隔的 GitHub 登录名，不带 @。作者不能批准自己的投稿，所有者本人要投稿时需要另一名审核人。
+2. **配置仓库权限。** 套餐支持时请为 `main` 启用分支保护，要求使用 PR、通过 `check-submission`、至少一位指定审核人批准，修改后重新审核。为 `codex/team-view` 限制写入并保留生成工作流的更新权限。没有分支保护时，只给信任的试用成员写权限。发布检查无法阻止直接推送或修改工作流，任何有仓库读取权限的人都能查看已推送的原始文件。
+3. **审核后合并。** 投稿和代码维护分开提 PR。查看[投稿校验](.github/workflows/check-submission.yml)和文件差异，核对作者、实测数据、实践结论或资料来源，检查敏感信息。通过时在 Files changed → Review changes 选择 **Approve**，提交审核后再合并。修改过投稿要对最新版重新批准。格式检查无法判断实验是否有效。
+4. **检查发布。** 在 Actions 查看[更新团队浏览页](.github/workflows/team-site.yml)。它比较上次发布与当前主分支的投稿，核对每条的作者、合并 PR、文件版本及合并前的批准。审核缺失、删除记录或校验失败会暂停整次发布，保留此前的入口。本机 `site` 也使用上次成功发布的版本。若误合并，先通过维护流程还原到上次发布的内容，再按正常投稿流程重提。有临时网络故障时，核实后可在 Actions 重跑发布。
+
+- **展示与存储**　可选在 [team.json](team.json) 中填写 `{"members":{"登录名":"显示名"}}`。未列出的投稿人按 GitHub 登录名展示。该文件只决定展示名称，仓库权限在 GitHub 管理。经验存于 `members/<登录名>/experiences/`，资料存于 `knowledge/<登录名>/`。
+- **更新**　`./harness-lab sync` 可同步[地图](map.json)、[模板](templates)和[规则](rules.json)。本机配置、草稿、状态及独立副本默认位于 `~/.harness-lab`，可用 `HARNESS_LAB_HOME` 更改。请勿手改其中的 `repository/`。更新工具代码请在源码目录执行 `git pull --ff-only`。

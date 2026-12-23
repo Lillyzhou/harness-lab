@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "harness-lab"
 version = "0.1.0"
 description = "Harness Lab 团队实践与知识投稿工具"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]

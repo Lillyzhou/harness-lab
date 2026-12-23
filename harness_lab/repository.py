@@ -55,7 +55,9 @@ def check_copy(repo, config):
         raise ValueError("公共副本的远程地址已变更，请检查 origin。")
     if git(repo, "branch", "--show-current") != config["branch"]:
         raise ValueError(f"公共副本不在 {config['branch']} 分支，请先检查 {repo}。")
-    if git(repo, "status", "--porcelain", "--untracked-files=all"):
+    changes = git(repo, "status", "--porcelain", "-z", "--untracked-files=all").split("\0")
+    # 访达会在浏览过的目录写入 .DS_Store。已跟踪文件的任何改动仍会阻止同步。
+    if any(row and not (row.startswith("?? ") and Path(row[3:]).name == ".DS_Store") for row in changes):
         raise ValueError(f"公共副本存在未提交的修改，已停止同步。请先保留或处理这些改动：{repo}")
 
 
@@ -158,5 +160,6 @@ def create_pr(repo, config, branch, entry, target, ready):
                "--base", config["branch"], "--head", branch,
                "--title", f"{kind} · {entry['title']}",
                "--body", f"提交文件：{target}\n\n" + (
-                   "公共知识需经过人工审核后合并。" if kind == "知识" else "评测依据见记录中的报告编号或链接。"),
+                   "公共知识需经过人工审核后合并。" if kind == "知识" else
+                   "请核对实践结论与各轮数据集、评测条件和指标。若附有报告，请一并核实。"),
                *([] if ready else ["--draft"]))
