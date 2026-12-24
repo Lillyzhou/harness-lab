@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Harness Lab 模拟投稿、审核与发布。请使用示例数据，操作仅保存在当前浏览器。"><title>投稿与审核演练 | Harness Lab</title>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Insight Hub 模拟投稿、审核与发布。请使用示例数据，操作仅保存在当前浏览器。"><title>投稿与审核演练 | Insight Hub</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -596,7 +596,7 @@ SOFTWARE.
 <script id="team-data" type="application/json">{"members": [{"login": "demo-a", "name": "demo-a"}, {"login": "demo-b", "name": "demo-b"}], "map": {"modules": {"任务与规划": ["任务解析", "验收条件", "任务拆解", "动态重规划"], "上下文管理": ["上下文构建", "信息选择", "上下文压缩", "历史信息卸载", "动态检索", "预算分配"], "记忆与会话": ["短期状态", "会话恢复", "长期记忆", "记忆失效"], "模型交互": ["模型适配", "响应解析", "流式处理", "模型路由"], "核心循环": ["循环调度", "动作分发", "错误恢复", "运行终止"], "工具与环境": ["工具注册", "参数校验", "沙箱执行", "结果反馈"], "预算与权限": ["调用预算", "时间预算", "权限校验", "操作审批"], "任务验证": ["完成条件检查", "独立验收", "回归验证", "失败回传"], "轨迹与评测": ["事件记录", "用量统计", "同题对照", "交叉复现"]}, "tags": ["任务与规划", "上下文管理", "记忆与会话", "模型交互", "核心循环", "工具与环境", "预算与权限", "任务验证", "轨迹与评测"], "types": ["论文", "博客", "开源", "技术分享", "文档", "协议", "技术文章"]}, "repo": "", "commit": "", "viewer": "demo-a", "notes": [{"login": "demo-b", "path": "members/demo-b/experiences/EXP-21.json", "entry": {"kind": "note", "module": "上下文管理", "topic": "上下文压缩", "issue": "如何降低长任务的输入消耗？", "title": "只保留最后五轮对话会丢掉最初的限制条件", "version": "v2.1", "rounds": [{"dataset": "工具任务集 A", "condition": "模型 M1", "metric": "13/20 · 23k Token", "report": ""}, {"dataset": "工具任务集 A", "condition": "模型 M1", "metric": "10/20 · 16k Token", "report": ""}], "reflection": "节省了输入，但有三道原本通过的题在裁剪后失败，暂时保留原配置。", "result": "输入减少了 7k Token，通过数从 13 题降至 10 题。", "baseline": 1, "final": 2, "adopt": 0}}, {"login": "demo-b", "path": "members/demo-b/experiences/EXP-22.json", "entry": {"kind": "note", "module": "上下文管理", "topic": "信息选择", "issue": "怎样避免筛选材料时漏掉用户约束？", "title": "固定保留用户目标，再按相关性筛选工具结果", "version": "v2.2", "rounds": [{"dataset": "长任务集 A", "condition": "模型 M1", "metric": "约束满足 12/20", "report": ""}, {"dataset": "长任务集 A", "condition": "模型 M1", "metric": "约束满足 17/20", "report": ""}], "reflection": "先把用户指定的格式和范围单独保存，再压缩长文本。", "result": "约束满足数从 12 题增至 17 题。", "baseline": 1, "final": 2, "adopt": 2}}, {"login": "demo-a", "path": "members/demo-a/experiences/EXP-12.json", "entry": {"kind": "note", "module": "任务与规划", "topic": "任务拆解", "issue": "怎样减少多步任务中遗漏的交付项？", "title": "把交付物写成逐项检查清单，减少了漏项", "version": "v1.2", "rounds": [{"dataset": "多步任务 A", "condition": "模型 M1", "metric": "完整交付 11/20", "report": ""}, {"dataset": "多步任务 A", "condition": "模型 M1", "metric": "完整交付 16/20", "report": ""}], "reflection": "拆分前先列明交付物，最后逐项检查。对只需一步的任务无需拆分。", "result": "完整交付从 11 题增加到 16 题。", "baseline": 1, "final": 2, "adopt": 2}}], "knowledge": [{"login": "demo-b", "path": "knowledge/demo-b/KN-2.json", "entry": {"kind": "library", "title": "复盘实验时先对齐任务编号", "type": "技术分享", "tag": "轨迹与评测", "idea": "把同一批任务分成持续通过、新增通过、新增失败、持续失败四组，优先查看新增失败的轨迹。"}}, {"login": "demo-a", "path": "knowledge/demo-a/KN-1.json", "entry": {"kind": "library", "title": "样例：如何比较两组上下文压缩实验", "type": "技术分享", "tag": "上下文管理", "idea": "先核对数据集、模型条件和基线，再比较结果。"}}]}</script>
 <script>
 if(!document.getElementById("team-data").textContent.trim()){
- document.getElementById("head").textContent="Harness Lab"
+ document.getElementById("head").textContent="Insight Hub"
  document.getElementById("space").innerHTML='<div class="blank">这是页面模板。请在项目目录运行 <code>./harness-lab site</code>，打开命令生成的页面。</div>'
 }else{
 
@@ -986,7 +986,7 @@ const navLink=(url,label,ic,on)=>actionLink(url,label,ic,'mainlink'+(on?' here':
 const addButton=()=>!viewer?'':htmlBtn('data-new="note"','上传经验','Plus','primary')
 const versionSelect=()=>releases.length?`<label class="versions">截至 <select id="version" aria-label="截至版本">${options(releases,releases[release])}</select></label>`:''
 function drawHead(){
- head.innerHTML=`<a class="brand" href="#public/map">${logo}<span>Harness Lab</span><small class="simText">演示</small></a>
+ head.innerHTML=`<a class="brand" href="#public/map">${logo}<span>Insight Hub</span><small class="simText">演示</small></a>
  <nav class="mainnav" aria-label="主导航">
  ${navLink('#public/map','技术地图','Network',!owner&&['map','module'].includes(page))}
  ${navLink('#library','知识库','LibraryBig',page==='library')}
@@ -1332,7 +1332,7 @@ function route(){
  else if(page==='note')drawNote(n)
  else if(['notes','history','eval'].includes(page))drawPool()
  else section('未找到页面','请确认所查看的内容已合并，并使用最新的页面。',actionLink('#public/map','返回地图','Network'),'')
- document.title='公开演示 · '+(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Harness Lab'
+ document.title='公开演示 · '+(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Insight Hub'
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button')
