@@ -16,7 +16,7 @@ from .entries import create, load_json, load_rounds, validate
 from .repository import (create_pr, git, github_user, identity, make_commit,
                          pr_info, remote_tip, run, save_json, sync)
 
-DEFAULT_REPO = "Lillyzhou/harness-lab"
+DEFAULT_REPO = "Lillyzhou/insight-hub"
 ROOT = Path(__file__).resolve().parents[1]
 
 
