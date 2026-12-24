@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="浏览 Harness 技术地图、技术点实践、成员迭代与逐轮评测。所有内容均为演示数据。"><title>公共技术地图 | Harness Lab</title>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Harness Lab 模拟投稿、审核与发布。请使用示例数据，操作仅保存在当前浏览器。"><title>投稿与审核演练 | Harness Lab</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -452,6 +452,96 @@ dialog.wideForm{width:min(740px,95vw)}
 .help code{white-space:nowrap}
 .help pre{word-break:normal;hyphens:none;overflow-wrap:break-word}
 @media(max-width:740px){.help pre{font-size:12px}}
+
+/* 经验投稿与审核 */
+.identity,.workTop,.flowSteps,.flowSteps span,.taskrow,.findRow,.footSim,.outcome,.codeblock b{display:flex;align-items:center}
+.identity{gap:7px;font-weight:550;white-space:nowrap;font-size:13px;padding:5px;border-radius:6px}
+.identity:hover{background:var(--pale)}.identity .ic:last-child{width:15px}
+.work{width:min(1100px,94%);margin:auto;padding:clamp(20px,5vh,60px) 0 36px;line-height:1.65}
+.work.narrow{max-width:814px;padding-top:clamp(26px,9vh,100px)}
+.workTop{justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.workTop h1{font-size:26px;letter-spacing:-.5px}
+.flowSteps{gap:11px}.flowSteps span{gap:7px;font-size:13px;color:#62708a}
+.flowSteps b{display:grid;place-items:center;width:24px;height:24px;border:1px solid #cad3e3;border-radius:50%;font-size:12px}
+.flowSteps i{width:30px;height:1px;background:#ccd4e6}
+.flowSteps .now{color:var(--blue);font-weight:620}.flowSteps .now b{background:var(--blue);color:white;border:0}
+.flowSteps .past b{background:#e1f5ee;color:#007455;border:none}.flowSteps .ic{width:15px}
+.sheet{background:white;border:1px solid #dae1f0;border-radius:16px;box-shadow:0 8px 26px #1c396009;overflow:hidden}
+.picker form,.recent{padding:29px 34px}
+.picker label,.writing label{font-size:17px;font-weight:640}.work p{margin:5px 0 16px;color:#5b6b86}
+.findRow{gap:12px;margin-top:19px}
+.work input,.work textarea{font:inherit;border:1px solid #cad3e4;border-radius:9px;padding:11px 14px;width:100%;color:var(--ink);background:#fff;resize:vertical;line-height:1.7;min-width:0}
+.work input{font-size:16px;height:47px}
+.work input:focus,.work textarea:focus{outline:3px solid #445ade17;border-color:#576ae6}
+.work input::placeholder,.work textarea::placeholder{color:#7c889f}
+.work .primary,.work .outline{padding:10px 16px;min-height:41px;line-height:1.45;font-size:14px;justify-content:center}
+.findRow .primary{height:47px;padding:0 23px}.work .outline:hover{background:#f3f5ff}
+.work [role=alert]:not(:empty){display:block;margin-top:8px;color:#b54226;font-size:13px}
+.recent{border-top:1px solid var(--rule);padding-top:22px;padding-bottom:11px}
+.recent h2{font-size:15px;font-weight:600;color:#53627d;margin-bottom:4px}
+.taskrow{width:100%;text-align:left;gap:17px;padding:20px 0;line-height:1.7}
+.taskrow+.taskrow{border-top:1px solid var(--rule)}
+.taskrow:hover strong,.taskrow:hover>.ic{color:var(--blue)}
+.taskrow .moduleGlyph,.reportSheet .moduleGlyph{width:49px;height:49px;flex:none}
+.taskrow .glyph,.reportSheet .glyph{width:100%;height:100%}
+.taskrow strong{font-size:16px}.taskId{font-size:13px;color:#586988;margin-left:10px}
+.taskDesc,.taskNumbers small,.inbox small{display:block;color:#63718b;font-size:13px;overflow-wrap:anywhere}
+.taskNumbers{text-align:right;font-weight:550;font-variant-numeric:tabular-nums}.taskNumbers small{font-weight:400;font-size:12px}
+.taskrow>.ic{color:#8795ac}.footSim{font-size:12px;gap:6px;color:#677691;padding:16px 2px}
+.footSim .plain{font-size:12px;color:#5f708a;flex:none}.footSim .ic{width:15px}
+.pair{display:grid;grid-template-columns:1.06fr 1fr}
+.reportSheet,.writing{padding:clamp(19px,2.3vw,32px);min-width:0}
+.reportSheet{border-right:1px solid var(--rule);background:#fbfcff}
+.reportSheet h2{font-size:18px;margin-top:2px;line-height:1.45}
+.reportSheet .muted,.labMeta{font-size:13px}.labMeta{color:#556783;margin:17px 0 8px}
+.reportSheet table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;line-height:1.45;margin:12px 0;font-variant-numeric:tabular-nums}
+.reportSheet th,.reportSheet td{padding:10px 5px;border-bottom:1px solid var(--rule)}
+.reportSheet thead th{font-size:13px;background:#edf1fa;color:#556580}
+.reportSheet th{font-weight:500}.reportSheet th:first-child{text-align:left;padding-left:9px}
+.reportSheet th:last-child,.reportSheet td:last-child{padding-right:9px}
+.reportSheet th:nth-child(3),.reportSheet td:nth-child(3){color:var(--blue);font-weight:640}
+.reportSheet small{display:block;font-weight:400}.reportSheet table small{font-size:11px}
+.up{color:#00785d}.down{color:#a84a19}
+.codeblock{padding-top:17px;border-top:1px solid var(--rule);margin-top:20px;font-size:13px;color:#42547a}
+.codeblock b{display:inline-flex;gap:5px}.codeblock small{display:inline;margin-left:10px}
+.codeblock dl{display:grid;grid-template-columns:72px 1fr;gap:7px;margin:10px 0 0}.codeblock dd{margin:0;overflow-wrap:anywhere}.codeblock dt{color:var(--muted)}
+.writing{display:flex;flex-direction:column}.writing p,.feedback p,.historyLog p{overflow-wrap:anywhere;white-space:pre-wrap}
+.writing details{margin:14px 0}.writing summary,.historyLog summary{color:#415478;cursor:pointer}
+.writing textarea{min-height:175px}.writing details textarea,#opinion{min-height:90px;margin-top:9px}
+.composeFoot{margin-top:auto;padding-top:18px}
+.writing .readtext p{font-size:15px;color:#263a58;line-height:1.9;margin-bottom:24px}.readtext h3{font-size:17px}
+.writing .flex+.readtext{margin-top:22px}
+.notice,.feedback{background:#f0f4ff;color:#405394;padding:13px 15px;border-radius:9px;margin-bottom:13px}
+.notice{display:flex;gap:9px;align-items:baseline}.feedback{background:#fff5e4;color:#925116}.feedback p{margin-bottom:0;color:#79441d}
+.inbox,.userList{padding:12px 26px}.userList{padding:22px;display:grid;gap:13px}
+.userList .outline{font-size:15px;min-height:45px}.userList .outline:hover{background:var(--pale)}
+.outcome{align-items:flex-start;gap:16px;padding:24px 28px;margin-bottom:18px}.outcome p{margin-bottom:12px}
+.statusIcon{background:#edf1ff;color:var(--blue);border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+.statusIcon.done{background:#dff7ef;color:var(--green)}.statusIcon .ic{width:24px;height:24px}
+.historyLog{margin:20px 0 5px}.historyLog li{margin:7px 0}
+@media(max-width:1040px){.headRight #search{display:none}.mainnav{gap:14px}.pair{grid-template-columns:1.12fr 1fr}}
+@media(max-width:850px){
+ .pair{grid-template-columns:1fr}.reportSheet{border:0;border-bottom:1px solid var(--rule)}
+ .work{max-width:680px}.taskrow{gap:9px}.flowSteps i{width:18px}
+ .writing textarea{min-height:132px}.workTop{margin-bottom:15px;gap:9px}.workTop h1{font-size:23px}
+}
+@media(max-width:740px){
+ .identity{font-size:12px;gap:4px;padding:3px}.identity .avatar{height:20px;width:20px}
+ .work.narrow,.work{padding:19px 0;width:94%}.picker form,.recent,.reportSheet,.writing,.outcome{padding:18px 15px}
+ .recent{padding-bottom:4px}.work .primary,.work .outline{padding:10px 12px;font-size:13px}
+ .flowSteps{gap:7px}.flowSteps span{font-size:12px;gap:4px}.flowSteps b{height:21px;width:21px}
+ .sheet{border-radius:12px}.taskrow .moduleGlyph{width:32px;height:32px}.taskrow{padding:16px 0;gap:8px}
+ .taskrow strong{font-size:14px}.taskId{font-size:11px;margin-left:2px}.taskDesc{font-size:12px}
+ .taskNumbers{font-size:12px}.taskNumbers small{font-size:11px}.findRow{gap:6px}
+ .taskrow>.ic{width:14px}.inbox{padding:0 13px}
+ .reportSheet th,.reportSheet td{padding:8px 2px}.reportSheet table,.reportSheet thead th{font-size:12px}.reportSheet table small{font-size:10px}
+ .reportSheet th:last-child,.reportSheet td:last-child{padding-right:3px}.reportSheet th:first-child{padding-left:3px}
+ .labMeta{font-size:12px}.reportSheet h2{font-size:16px}.work textarea{font-size:16px}
+ .statusIcon{display:none}.footSim,.footSim .plain{font-size:11px}.work .up,.work .down{font-size:12px}
+}
+@media(max-width:390px){.identity .avatar,.taskrow .moduleGlyph,.topAdd .ic{display:none}.flowSteps i{width:9px}.headRight{gap:4px}.footSim>.ic{display:none}}
+
+.brand .simText{font-size:11px;letter-spacing:0;color:#725010;background:#fff3d9;border-radius:5px;padding:2px 6px}@media(max-width:1090px){.brand .simText{display:none}}@media(min-width:741px) and (max-width:940px){.brand>span:nth-child(2){display:none}}
 </style>
 </head>
 <body>
@@ -503,7 +593,7 @@ SOFTWARE.
 <div id="shell"><header id="head"></header><div id="sub"></div><div id="body"><main class="main canvas" id="space"></main><aside id="panel" hidden></aside></div></div>
 <dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
 
-<script id="team-data" type="application/json">{"members":[{"login":"demo-a","name":"示例成员 A"},{"login":"demo-b","name":"示例成员 B"},{"login":"demo-c","name":"示例成员 C"}],"map":{"modules":{"任务与规划":["任务解析","验收条件","任务拆解","动态重规划"],"上下文管理":["上下文构建","信息选择","上下文压缩","历史信息卸载","动态检索","预算分配"],"记忆与会话":["短期状态","会话恢复","长期记忆","记忆失效"],"模型交互":["模型适配","响应解析","流式处理","模型路由"],"核心循环":["循环调度","动作分发","错误恢复","运行终止"],"工具与环境":["工具注册","参数校验","沙箱执行","结果反馈"],"预算与权限":["调用预算","时间预算","权限校验","操作审批"],"任务验证":["完成条件检查","独立验收","回归验证","失败回传"],"轨迹与评测":["事件记录","用量统计","同题对照","交叉复现"]},"tags":["任务与规划","上下文管理","记忆与会话","模型交互","核心循环","工具与环境","预算与权限","任务验证","轨迹与评测"],"types":["论文","博客","开源","技术分享","文档","协议","技术文章"]},"repo":"","commit":"","viewer":"","notes":[{"login":"demo-c","path":"members/demo-c/experiences/EXP-11.json","entry":{"kind":"note","module":"核心循环","topic":"错误恢复","issue":"怎样减少瞬时超时引起的中断？","title":"在限定次数内重试，能够恢复部分超时任务","version":"v1.1","rounds":[{"dataset":"模拟超时任务","condition":"模型 M1","metric":"完成 14/20","report":""},{"dataset":"模拟超时任务","condition":"模型 M1","metric":"完成 17/20","report":""},{"dataset":"模拟超时任务","condition":"模型 M1","metric":"完成 17/20","report":""}],"reflection":"只重试明确可重复的请求，结果不明的写入操作需要先核对状态。","result":"一次重试已恢复 3 题，第二次重试没有额外收益。","baseline":1,"final":3,"adopt":2}},{"login":"demo-b","path":"members/demo-b/experiences/EXP-21.json","entry":{"kind":"note","module":"上下文管理","topic":"上下文压缩","issue":"如何降低长任务的输入消耗？","title":"只保留最后五轮对话会丢掉最初的限制条件","version":"v2.1","rounds":[{"dataset":"工具任务集 A","condition":"模型 M1","metric":"13/20 · 23k Token","report":""},{"dataset":"工具任务集 A","condition":"模型 M1","metric":"10/20 · 16k Token","report":""}],"reflection":"节省了输入，但有三道原本通过的题在裁剪后失败，暂时保留原配置。","result":"输入减少了 7k Token，通过数从 13 题降至 10 题。","baseline":1,"final":2,"adopt":0}},{"login":"demo-b","path":"members/demo-b/experiences/EXP-22.json","entry":{"kind":"note","module":"上下文管理","topic":"信息选择","issue":"怎样避免筛选材料时漏掉用户约束？","title":"固定保留用户目标，再按相关性筛选工具结果","version":"v2.2","rounds":[{"dataset":"长任务集 A","condition":"模型 M1","metric":"约束满足 12/20","report":""},{"dataset":"长任务集 A","condition":"模型 M1","metric":"约束满足 17/20","report":""}],"reflection":"先把用户指定的格式和范围单独保存，再压缩长文本。","result":"约束满足数从 12 题增至 17 题。","baseline":1,"final":2,"adopt":2}},{"login":"demo-a","path":"members/demo-a/experiences/EXP-12.json","entry":{"kind":"note","module":"任务与规划","topic":"任务拆解","issue":"怎样减少多步任务中遗漏的交付项？","title":"把交付物写成逐项检查清单，减少了漏项","version":"v1.2","rounds":[{"dataset":"多步任务 A","condition":"模型 M1","metric":"完整交付 11/20","report":""},{"dataset":"多步任务 A","condition":"模型 M1","metric":"完整交付 16/20","report":""}],"reflection":"拆分前先列明交付物，最后逐项检查。对只需一步的任务无需拆分。","result":"完整交付从 11 题增加到 16 题。","baseline":1,"final":2,"adopt":2}},{"login":"demo-a","path":"members/demo-a/experiences/EXP-13.json","entry":{"kind":"note","module":"上下文管理","topic":"上下文压缩","issue":"如何降低长任务的输入消耗？","title":"工具任务中，平均输入减少后仍能维持通过率","reflection":"对照两轮结果时要同时看通过题数和输入用量，单看节省的 Token 容易忽略失败的任务。","version":"v1.3","result":"平均输入从 25k 降至 19k，通过 14 题变为通过 15 题。","limit":"演示数据，仅包含本组 20 道工具题。","rounds":[{"dataset":"工具任务集 A","condition":"M1","metric":"14/20 · 25k","report":"DEMO-A1"},{"dataset":"工具任务集 A","condition":"M1","metric":"15/20 · 19k","report":"DEMO-A2"}],"baseline":1,"final":2,"adopt":2}},{"login":"demo-a","path":"members/demo-a/experiences/EXP-14.json","entry":{"kind":"note","report_id":"DEMO-B2","module":"上下文管理","topic":"上下文压缩","version":"v1.4","issue":"如何降低长任务的输入消耗？","result":"通过率从 60% 升至 70%，输入用量从 25k 降至 19k Token，减少 24%。","rounds":[{"dataset":"工具任务集 B","condition":"模型 M2","metric":"12/20 · 25k Token","report":"DEMO-B1"},{"dataset":"工具任务集 B","condition":"模型 M2","metric":"14/20 · 19k Token","report":"DEMO-B2"}],"baseline":1,"final":2,"adopt":2,"title":"在模型 M2 的工具任务集 B 上，压缩上下文后输入用量下降，通过率也有所提高。","reflection":"看到总通过数上升时，我最想确认的是，原来能通过的题有没有在压缩后失败。只看总分，新增通过的题可能会掩盖这些失败。\n\n下次做同一组对照实验，我会先做两件事。\n\n- 按题目编号对齐两轮结果，单独列出从通过变为失败的题。\n- 回看这些题的输入，检查压缩后是否还保留了最初的任务约束。","limit":"目前只在模型 M2 和工具任务集 B 的 20 道题上验证过。"}}],"knowledge":[{"login":"demo-b","path":"knowledge/demo-b/KN-2.json","entry":{"kind":"library","title":"复盘实验时先对齐任务编号","type":"技术分享","tag":"轨迹与评测","idea":"把同一批任务分成持续通过、新增通过、新增失败、持续失败四组，优先查看新增失败的轨迹。"}},{"login":"demo-a","path":"knowledge/demo-a/KN-1.json","entry":{"kind":"library","title":"样例：如何比较两组上下文压缩实验","type":"技术分享","tag":"上下文管理","idea":"先核对数据集、模型条件和基线，再比较结果。"}}]}</script>
+<script id="team-data" type="application/json">{"members": [{"login": "demo-a", "name": "demo-a"}, {"login": "demo-b", "name": "demo-b"}], "map": {"modules": {"任务与规划": ["任务解析", "验收条件", "任务拆解", "动态重规划"], "上下文管理": ["上下文构建", "信息选择", "上下文压缩", "历史信息卸载", "动态检索", "预算分配"], "记忆与会话": ["短期状态", "会话恢复", "长期记忆", "记忆失效"], "模型交互": ["模型适配", "响应解析", "流式处理", "模型路由"], "核心循环": ["循环调度", "动作分发", "错误恢复", "运行终止"], "工具与环境": ["工具注册", "参数校验", "沙箱执行", "结果反馈"], "预算与权限": ["调用预算", "时间预算", "权限校验", "操作审批"], "任务验证": ["完成条件检查", "独立验收", "回归验证", "失败回传"], "轨迹与评测": ["事件记录", "用量统计", "同题对照", "交叉复现"]}, "tags": ["任务与规划", "上下文管理", "记忆与会话", "模型交互", "核心循环", "工具与环境", "预算与权限", "任务验证", "轨迹与评测"], "types": ["论文", "博客", "开源", "技术分享", "文档", "协议", "技术文章"]}, "repo": "", "commit": "", "viewer": "demo-a", "notes": [{"login": "demo-b", "path": "members/demo-b/experiences/EXP-21.json", "entry": {"kind": "note", "module": "上下文管理", "topic": "上下文压缩", "issue": "如何降低长任务的输入消耗？", "title": "只保留最后五轮对话会丢掉最初的限制条件", "version": "v2.1", "rounds": [{"dataset": "工具任务集 A", "condition": "模型 M1", "metric": "13/20 · 23k Token", "report": ""}, {"dataset": "工具任务集 A", "condition": "模型 M1", "metric": "10/20 · 16k Token", "report": ""}], "reflection": "节省了输入，但有三道原本通过的题在裁剪后失败，暂时保留原配置。", "result": "输入减少了 7k Token，通过数从 13 题降至 10 题。", "baseline": 1, "final": 2, "adopt": 0}}, {"login": "demo-b", "path": "members/demo-b/experiences/EXP-22.json", "entry": {"kind": "note", "module": "上下文管理", "topic": "信息选择", "issue": "怎样避免筛选材料时漏掉用户约束？", "title": "固定保留用户目标，再按相关性筛选工具结果", "version": "v2.2", "rounds": [{"dataset": "长任务集 A", "condition": "模型 M1", "metric": "约束满足 12/20", "report": ""}, {"dataset": "长任务集 A", "condition": "模型 M1", "metric": "约束满足 17/20", "report": ""}], "reflection": "先把用户指定的格式和范围单独保存，再压缩长文本。", "result": "约束满足数从 12 题增至 17 题。", "baseline": 1, "final": 2, "adopt": 2}}, {"login": "demo-a", "path": "members/demo-a/experiences/EXP-12.json", "entry": {"kind": "note", "module": "任务与规划", "topic": "任务拆解", "issue": "怎样减少多步任务中遗漏的交付项？", "title": "把交付物写成逐项检查清单，减少了漏项", "version": "v1.2", "rounds": [{"dataset": "多步任务 A", "condition": "模型 M1", "metric": "完整交付 11/20", "report": ""}, {"dataset": "多步任务 A", "condition": "模型 M1", "metric": "完整交付 16/20", "report": ""}], "reflection": "拆分前先列明交付物，最后逐项检查。对只需一步的任务无需拆分。", "result": "完整交付从 11 题增加到 16 题。", "baseline": 1, "final": 2, "adopt": 2}}], "knowledge": [{"login": "demo-b", "path": "knowledge/demo-b/KN-2.json", "entry": {"kind": "library", "title": "复盘实验时先对齐任务编号", "type": "技术分享", "tag": "轨迹与评测", "idea": "把同一批任务分成持续通过、新增通过、新增失败、持续失败四组，优先查看新增失败的轨迹。"}}, {"login": "demo-a", "path": "knowledge/demo-a/KN-1.json", "entry": {"kind": "library", "title": "样例：如何比较两组上下文压缩实验", "type": "技术分享", "tag": "上下文管理", "idea": "先核对数据集、模型条件和基线，再比较结果。"}}]}</script>
 <script>
 if(!document.getElementById("team-data").textContent.trim()){
  document.getElementById("head").textContent="Harness Lab"
@@ -564,7 +654,7 @@ const level=m=>score(m)===0?0:score(m)===total(m)?2:1
 const stateName=['未点亮','部分点亮','已点亮']
 const status=n=>'<span class="flex g8 s'+n+'txt"><i class="dot s'+n+'"></i>'+stateName[n]+'</span>'
 
-// 只有构建时嵌入的已合并数据用于渲染。成员、版本和筛选条件只影响当前视图。
+// 只向地图注入已发布记录，投稿和审核使用独立的本地状态。
 const data=JSON.parse($('#team-data').textContent)
 const modules=Object.entries(data.map.modules).map(([name,points])=>{
  const d=descriptions.find(([label])=>name===label)
@@ -579,13 +669,19 @@ const records=data.notes.map(({login,path,entry})=>{
  return {...entry,m,t:modules[m][2].indexOf(entry.topic),o:login,path,id:path.split('/').pop().replace(/\.json$/,'')}
 })
 for(const {o} of [...records,...books])if(!members.has(o))members.set(o,o)
-const viewer=members.has(data.viewer)?data.viewer:''
+const key='harness-lab.pages-demo.v1'
+let state={user:'demo-a',items:{},drafts:{}},stored=true
+try{const initialState=JSON.parse(localStorage.getItem(key))
+ if(initialState?.items&&initialState.drafts&&['demo-a','demo-b','reviewer'].includes(initialState.user))state=initialState
+}catch{stored=false}
+let viewer=state.user==='reviewer'?'':state.user
 const logins=[...members.keys()]
 const nameOf=o=>members.get(o)||o
 const author=o=>esc(nameOf(o))+([...members.values()].filter(name=>name===nameOf(o)).length>1?' @'+esc(o):'')
-const initial=o=>o?`<span class="avatar p${logins.indexOf(o)%3+1}">${esc(nameOf(o).slice(-1))}</span>`:icon('Globe')
+const initial=o=>o?`<span class="avatar p${logins.indexOf(o)%3+1}">${esc([...nameOf(o)][0])}</span>`:icon('Globe')
 const stamp=n=>esc(n.version)+(n.adopt?' · 采用第 '+n.adopt+' 轮':' · 未采用')
 const enc=encodeURIComponent
+const repo=data.repo?'https://github.com/'+data.repo.split('/').map(enc).join('/'):''
 const home=(o,page='map')=>(o?'#member/'+enc(o):'#public')+'/'+page
 const recordLink=n=>'#note/'+enc(n.o)+'/'+enc(n.id)
 const memberLink=n=>`<a class="memberName" href="${home(n.o,'notes')}" title="@${esc(n.o)}">${author(n.o)}</a>`
@@ -721,10 +817,10 @@ function questionPreview({first,entries,question},expanded){
 function publicPractices(m,t){
  const filtered=t>=0,groups=byQuestion(forTopic(m,t))
  const visible=filtered?groups:groups.slice(0,3)
- const empty=filtered?'「'+esc(point(m,t))+'」暂无成员实践。':'暂无相关示例实践。'
+ const empty=filtered?'「'+esc(point(m,t))+'」暂无成员实践。':'暂无相关实践，可以上传第一条经验。'
  return `<h3 class="section">成员实践 <small>${groups.length} 个问题</small>
  ${filtered?htmlBtn('data-filter-point="-1"','看全部','','plain clearPoint'):''}
- </h3>
+ ${viewer?htmlBtn('data-new="note"','上传经验','Plus','plain right'):''}</h3>
  ${visible.map(g=>questionPreview(g,filtered)).join('')||blank(empty)}
  ${groups.length>visible.length?actionLink(moduleUrl(m,-1),'查看全部 '+groups.length+' 个问题','ListTree','plain seeAll'):''}`
 }
@@ -801,7 +897,7 @@ function drawModule(){
  const choosePoint='<select class="mobilePoint" aria-label="选择技术点"><option value="-1">全部实践（'+all.length+'）</option>'+pts.map((p,i)=>'<option value="'+i+'" '+(i===t?'selected':'')+'>'+esc(p)+'（'+all.filter(n=>n.t===i).length+'）</option>').join('')+'</select>'
  const index=indexRow(-1,'全部实践',all.length)+pts.map((p,i)=>indexRow(i,p,all.filter(n=>n.t===i).length)).join('')
  const count=owner?'已点亮 '+score(m)+' / '+pts.length+' 个技术点':pts.length+' 个技术点'
- const actions=jump(m,t,true)
+ const actions=jump(m,t,true)+addButton()
  const emptyLink=all.length?actionLink(moduleUrl(m,-1),'查看本模块全部实践','ArrowLeft','plain')
   :owner?actionLink(moduleUrl(m,t,''),'查看公共实践','Network','plain'):actionLink(mapUrl(m,t),'返回'+(view?'技术树':'架构图'),'ArrowLeft','plain')
  main.className='main'
@@ -840,7 +936,7 @@ const external=(url,name)=>safeURL(url)?`<a class="ext" href="${esc(safeURL(url)
 function drawLibrary(){
  let q=params.get('q')||'',filterType='',filterTag=''
  const kinds=data.map.types
- section('公共知识库','这里展示独立于技术地图的知识分享示例。','',`
+ section('公共知识库','团队分享的论文、博客、开源项目与技术资料。','',`
  <div class="filters">
  <label class="find">${icon('Search')}<input id="term" type="search" placeholder="搜索标题、内容或分享人" value="${esc(q)}"></label>
  <select aria-label="资料类型" id="kind"><option value="">全部类型</option>${options(kinds,filterType)}</select>
@@ -854,7 +950,7 @@ function drawLibrary(){
  <div><div class="byline">${esc(b.type)}</div>
  <h3>${external(b.url,b.title)}</h3><p>${esc(b.idea)}</p></div></div>
  <div>${b.tag?'<span class="tag">'+esc(b.tag)+'</span>':'<small>无标签</small>'}</div>
- <div class="shareBy">${initial(b.o)} ${memberLink(b)}</div></article>`).join('')||blank(books.length?'没有匹配资料，可以换个关键词或标签。':'暂无已合并的资料。点击「分享知识」了解如何投稿。'))
+ <div class="shareBy">${initial(b.o)} ${memberLink(b)}</div></article>`).join('')||blank(books.length?'没有匹配资料，可以换个关键词或标签。':'暂无已发布的资料。'))
  }
  $('#term').oninput=e=>{q=e.target.value;fill()}
  $('#kind').onchange=e=>{filterType=e.target.value;fill()}
@@ -887,23 +983,29 @@ function show(title,body,mode=''){
 }
 
 const navLink=(url,label,ic,on)=>actionLink(url,label,ic,'mainlink'+(on?' here':''))
+const addButton=()=>!viewer?'':htmlBtn('data-new="note"','上传经验','Plus','primary')
 const versionSelect=()=>releases.length?`<label class="versions">截至 <select id="version" aria-label="截至版本">${options(releases,releases[release])}</select></label>`:''
 function drawHead(){
- head.innerHTML=`<a class="brand" href="#public/map">${logo}<span>Harness Lab</span></a>
+ head.innerHTML=`<a class="brand" href="#public/map">${logo}<span>Harness Lab</span><small class="simText">演示</small></a>
  <nav class="mainnav" aria-label="主导航">
  ${navLink('#public/map','技术地图','Network',!owner&&['map','module'].includes(page))}
  ${navLink('#library','知识库','LibraryBig',page==='library')}
  ${navLink(viewer?home(viewer):'#members',viewer?'我的 Harness':'成员 Harness','Layers3',owner||page==='members')}
+ ${viewer?navLink('#inbox','我的投稿','Inbox',['inbox','post'].includes(page)):navLink('#review','审核管理','ShieldCheck',['review','reviewing'].includes(page))}
  </nav>
- <div class="flex g8 headRight"><span class="local">公开演示 · 示例数据</span>
- ${htmlBtn('id="search" aria-label="搜索技术点、实践与知识" title="搜索 ⌘ K"','','Search','action')}
+ <div class="flex headRight">
+ ${htmlBtn('id="search" aria-label="搜索"','','Search','action')}
+ ${viewer?htmlBtn('data-new="note"','上传经验','Plus','primary topAdd'):''}
+ <button class="identity" data-flow="identity" aria-label="切换演练身份">${viewer?initial(viewer):icon('ShieldCheck')}${viewer||'审核人'}${icon('ChevronDown')}</button>
  </div>`
+
+
  const who=`<a class="switch" href="#members${coordinates(picked,topic)}" title="切换查看的成员">${initial(owner)}<span>${owner?author(owner):'公共地图'}</span>${icon('ChevronDown')}</a>`
  const modes=canonical?`<div class="mapviews">${['架构图','技术树'].map((label,i)=>htmlBtn('data-view="'+i+'"',label,i?'ListTree':'Workflow',view===!!i?'on':'')).join('')}</div>`:'技术树'
  const tabs=[['map','地图','Network'],['notes','经验池','NotebookText'],['history','迭代','History'],['eval','评测','ChartNoAxesCombined']]
  const tools=page==='module'?actionLink(mapUrl(picked,topic),'返回地图','ArrowLeft','moduleBack'):owner?tabs.map(([key,label,ic])=>navLink(home(owner,key)+versionParam(),label,ic,page===key||key==='notes'&&page==='note')).join(''):modes
  sub.innerHTML=owner||page==='map'||page==='module'?`<nav class="nav">${who}<i class="divider"></i>${tools}
- </nav>`:''
+ <small class="badge">${data.commit?'已合并 · '+external(repo+'/commit/'+enc(data.commit),data.commit.slice(0,8)):''}</small></nav>`:''
  if(owner&&page!=='note'){
   sub.insertAdjacentHTML('beforeend',`<div class="contextBar">${page==='map'?modes:''}${versionSelect()}<small>${releases.length?'按版本名排序 · 采用后累计点亮':'暂无已合并实践'}</small></div>`)
  }
@@ -915,7 +1017,7 @@ function drawMap(){
  drawPanel()
 }
 function drawMembers(){
- section('成员 Harness','选择一位示例成员，查看技术地图、经验池、版本迭代和逐轮评测。',actionLink('#public/map','公共地图','Globe'),`<div class="booklist">
+ section('成员 Harness','选择成员，查看个人技术地图、迭代和评测。',actionLink('#public/map','公共地图','Globe'),`<div class="booklist">
  ${logins.map(o=>`<a class="poolitem" href="${home(o)+coordinates(picked,topic)}">${initial(o)}
  <div class="grow"><h3>${esc(nameOf(o))}</h3><small>@${esc(o)}</small></div>
  <small>${mine(o).length} 条经验 · ${versions(o).length} 个版本</small>${icon('ChevronRight')}</a>`).join('')||blank('成员名单里还没有人，请联系仓库管理员。')}</div>`)
@@ -928,15 +1030,15 @@ function summaryRow(n){
  <span class="roundNum">${n.rounds.length} 轮实验 ${icon('ChevronRight')}</span></a>`
 }
 function drawPool(){
- const empty=blank('当前还没有已合并的实践。')
+ const empty=blank('当前还没有已发布的实践。')
  if(page==='notes'){
-  section(author(owner)+' 的经验池',`${shown.length} 条经验 · 包含未采用的尝试`,'','<div class="booklist">'+(shown.map(summaryRow).join('')||empty)+'</div>')
+  section(author(owner)+' 的经验池',`${shown.length} 条经验 · 包含未采用的尝试`,addButton(),'<div class="booklist">'+(shown.map(summaryRow).join('')||empty)+'</div>')
  }else if(page==='eval'){
-  section('逐轮评测',`${author(owner)} · ${shown.length} 条实践 · ${countRounds(shown)} 轮评测`,'',shown.map(n=>`<article class="paper"><div class="flex g8 wrap">
+  section('逐轮评测',`${author(owner)} · ${shown.length} 条实践 · ${countRounds(shown)} 轮评测`,addButton(),shown.map(n=>`<article class="paper"><div class="flex g8 wrap">
   <a class="plain" href="${moduleUrl(n.m,n.t)}">${esc(n.module)} / ${esc(n.topic)}</a><small>${stamp(n)}</small></div>
   <h3 class="trial"><a href="${recordLink(n)}">${esc(n.title)} ${icon('ChevronRight')}</a></h3><p>${esc(n.result)}</p>${experiments(n)}</article>`).join('')||empty)
  }else{
-  section('Harness 迭代',author(owner)+' · 版本按名称自然排序。点亮表示截至该版本曾采用过一个实验方案。','',releases.slice(0,release+1).map((v,r)=>{
+  section('Harness 迭代',author(owner)+' · 版本按名称自然排序。点亮表示截至该版本曾采用过一个实验方案。',addButton(),releases.slice(0,release+1).map((v,r)=>{
    const entries=shown.filter(n=>n.version===v)
    const added=entries.filter(n=>n.adopt&&!active(n.m,n.t,r-1)).map(n=>n.module+' / '+n.topic)
    return `<div class="flex wrap g12 versionLabel"><h2>${esc(v)}</h2><small>${entries.length} 条经验 · ${countRounds(entries)} 轮实验</small>
@@ -956,9 +1058,221 @@ function drawNote(n){
  ${actionLink(moduleUrl(n.m,n.t),esc(n.module)+' / '+esc(n.topic),'','plain right')}</div>
  <h1>${esc(n.title)}</h1>${practiceFacts(n)}
  ${ref?actionLink(recordLink(ref),'复现或迁移自 '+author(ref.o)+' · '+esc(ref.title),'GitBranch','link'):''}
- ${experiments(n)}
+ ${experiments(n)}${n.code?codeBlock(n):''}<small>${repo&&data.commit&&external(repo+'/blob/'+enc(data.commit)+'/'+n.path.split('/').map(enc).join('/'),'查看合并记录')}</small>
  </div></article></div>`
 }
+// 每位成员的模拟任务来自本页，展示用仓库地址不会发起 GitHub 请求。
+const tasks=[
+ ['demo-a','DEMO-B2',1,2,'v1.4','如何降低长任务的输入消耗？','工具任务集 B','模型 M2',12,14,25,19,'b53ec828c74a34d60d3300515a10ef8ef7fe199b',2,'压缩历史对话后，输入开销下降，总通过数也提高了。还需逐题核对原先通过的任务，检查是否遗漏了早期约束。'],
+ ['demo-a','DEMO-C2',3,1,'v1.5','简化格式说明后还能正确解析回复吗？','结构化输出集 C','模型 M2',16,13,12,11,'76ad89a3646d851e5224e80f32d32f799c534df7',0,'简化格式说明后，平均输入略有下降，但通过数也减少了。下次先检查失败样本的输出格式，看看是否影响了解析。'],
+ ['demo-b','DEMO-D2',2,1,'v2.3','中断后怎样恢复任务进度？','会话恢复集 D','模型 M1',11,16,18,20,'ce7f2ea12218f1ae294dce23c0256e986feaa580',2,'保留最近一次检查点后，更多中断任务恢复成功，但输入也变长了。可以继续验证只保留关键状态是否足够。']
+].map(([o,id,m,t,version,issue,dataset,model,a,b,x,y,sha,adopt,example])=>({
+ o,id,m,t,version,issue,dataset,model,a,b,x,y,adopt,example,module:modules[m][0],topic:point(m,t),
+ code:{url:'https://github.com/'+o+'/harness-demo',sha},report_id:id,baseline:1,final:2,
+ rounds:[a,b].map((n,i)=>({dataset,condition:model,metric:n+'/20 通过 · '+(i?y:x)+'k Token',report:id.slice(0,-1)+(i+1)})),
+ result:`通过率从 ${a*5}% ${a>b?'降':'升'}至 ${b*5}%，平均输入从 ${x}k 变为 ${y}k Token。`
+}))
+const lookup=id=>tasks.find(t=>t.id===id)
+const baseNotes=records.slice()
+function updateRecords(){
+ const additions=tasks.filter(t=>state.items[t.id]?.status==='已发布').map(t=>{
+  const post=state.items[t.id]
+  return {...t,title:post.text.split(/[。！？\n]/)[0].slice(0,50)||t.issue,reflection:post.text,idea:post.method,published:post.time}
+ }).sort((a,b)=>b.published-a.published)
+ records.splice(0,records.length,...additions,...baseNotes)
+}
+updateRecords()
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(state));stored=true}
+ catch{stored=false;toast('浏览器未允许保存，本次操作只在当前页面有效。')}
+}
+function go(url){
+ if(modal.open)modal.close()
+ if(location.hash===url)route()
+ else location.hash=url
+}
+function switchUser(user,url){
+ state.user=user
+ viewer=user==='reviewer'?'':user
+ persist()
+ go(url||(viewer?'#upload':'#review'))
+}
+function action(key,label,id='',style='primary',ic=''){
+ return htmlBtn('data-flow="'+key+'" data-task="'+id+'"',label,ic,style)
+}
+function codeBlock(t){
+ return `<div class="codeblock"><b>${icon('GitBranch')} 代码记录</b><small>仅作演示</small>
+ <dl><dt>仓库地址</dt><dd>${esc(t.code.url)}</dd><dt>提交 SHA</dt><dd>${esc(t.code.sha)}</dd></dl></div>`
+}
+const percent=(n,end)=>((end-n>0?'+':'')+Math.round((end-n)*100/n)+'%')
+function report(t){
+ return `<section class="reportSheet">
+ <div class="flex g12">${moduleGlyph(t.m)}<div><span class="muted">${t.module} / ${t.topic}</span><h2>${t.issue}</h2></div></div>
+ <div class="labMeta">${esc(t.o)}　Harness ${t.version}　${t.dataset}　${t.model}</div>
+ <table><thead><tr><th>评测指标</th><th>基线<small>${t.rounds[0].report}</small></th><th>本次<small>${t.id}</small></th><th>变化</th></tr></thead>
+ <tbody><tr><th>通过题数</th><td>${t.a}/20</td><td>${t.b}/20</td><td>${t.b>t.a?'+':''}${t.b-t.a} 题</td></tr>
+ <tr><th>通过率</th><td>${t.a*5}%</td><td>${t.b*5}%</td><td class="${t.b>t.a?'up':'down'}">${t.b>t.a?'+':''}${(t.b-t.a)*5} 个百分点</td></tr>
+ <tr><th>平均输入</th><td>${t.x}k</td><td>${t.y}k</td><td class="${t.x>t.y?'up':'down'}">${percent(t.x,t.y)}</td></tr></tbody></table>
+ <div class="flex between wrap g8"><small>平均输入单位为 Token</small><span class="${t.adopt?'up':'muted'}">${t.adopt?'已采用第 2 轮':'本次未采用'}</span></div>
+ ${codeBlock(t)}</section>`
+}
+function shell(title,content,step=0,aside=''){
+ const steps=['关联评测','填写经验','预览提交']
+ main.innerHTML=`<div class="scroll"><div class="work ${step===1?'narrow':''}">
+ <div class="workTop"><h1>${title}</h1>${step?'<div class="flowSteps">'+steps.map((s,i)=>`<span class="${i+1===step?'now':i<step?'past':''}"><b>${i+1<step?icon('Check'):i+1}</b>${s}</span>`).join('<i></i>')+'</div>':aside}</div>
+ ${content}
+ <div class="footSim">${icon('FlaskConical')} 公开演示　${stored?'仅保存在当前浏览器，请勿填写内部信息':'存储不可用，刷新会丢失进度'}
+ ${action('reset','重新演练','','plain right','RefreshCw')}</div></div></div>`
+}
+function picker(){
+ const rows=tasks.filter(t=>t.o===viewer)
+ shell('上传经验',`<div class="sheet picker">
+ <form id="findReport"><label for="rid">评测任务 ID</label>
+ <p>输入任务 ID，或选择下方的模拟任务。平台会带入评测结果和代码版本。</p>
+ <div class="findRow"><input id="rid" placeholder="例如 ${rows[0].id}" autocomplete="off" maxlength="64" required><button class="primary">获取报告 ${icon('ArrowRight')}</button></div>
+ <div id="missing" role="alert"></div></form>
+ <div class="recent"><h2>我的模拟评测</h2>
+ ${rows.map(t=>`<button data-flow="start" data-task="${t.id}" class="taskrow">
+ ${moduleGlyph(t.m)}<span class="grow"><strong>${t.topic}</strong> <span class="taskId">${t.id}</span><span class="taskDesc">${t.issue}</span></span>
+ <span class="taskNumbers">${state.drafts[t.id]?'继续填写':state.items[t.id]?.status||'通过 '+t.b+'/20'}<small>Harness ${t.version}</small></span>${icon('ChevronRight')}</button>`).join('')}</div>
+ </div>`,1)
+ $('#findReport').onsubmit=e=>{
+  e.preventDefault()
+  const id=$('#rid').value.trim().toUpperCase()
+  if(lookup(id)?.o!==viewer){$('#missing').textContent='没有找到属于你的已完成任务，请核对 ID 或直接选择下方的任务。';return}
+  start(id)
+ }
+}
+function start(id){
+ if(lookup(id)?.o!==viewer)return
+ const post=state.items[id]
+ go(post&&post.status!=='待修改'?'#post/'+id:'#write/'+id)
+}
+const draftFor=t=>state.drafts[t.id]||state.items[t.id]||{text:'',method:''}
+const comment=p=>p?.status==='待修改'?`<div class="feedback"><b>审核人的修改意见</b><p>${esc(p.feedback)}</p></div>`:''
+function write(t){
+ const d=draftFor(t),p=state.items[t.id]
+ shell(p?'修改投稿':'填写实践经验',`<div class="sheet pair">${report(t)}
+ <form class="writing" id="compose">${comment(p)}
+ <div class="flex between g8"><label for="insight">Insight <small>必填</small></label>${action('sample','填入示例',t.id,'plain','SquarePen')}</div>
+ <p>这次实验有什么发现？哪些经验值得其他人借鉴？</p>
+ <textarea id="insight" placeholder="写下你的观察和反思，无需重复填写评测数字。" required>${esc(d.text)}</textarea>
+ <details ${d.method?'open':''}><summary>技术方案（选填）</summary><textarea id="method" aria-label="技术方案" placeholder="可以简述本次改动">${esc(d.method)}</textarea></details>
+ <div class="flex g8 wrap composeFoot"><small id="saved" role="status">${state.drafts[t.id]?'已恢复本地草稿':''}</small>
+ ${action('backToTasks',p?'返回投稿':'更换任务',t.id,'plain right')}
+ <button class="primary">预览投稿 ${icon('ArrowRight')}</button></div></form></div>`,2)
+ $('#compose').oninput=()=>{
+  state.drafts[t.id]={text:$('#insight').value,method:$('#method').value}
+  persist()
+  $('#saved').textContent=stored?'已保存草稿':'仅本次有效'
+ }
+ $('#compose').onsubmit=e=>{
+  e.preventDefault()
+  if(!$('#insight').value.trim()){$('#saved').textContent='请写下你的发现';$('#insight').focus();return}
+  $('#compose').oninput();go('#preview/'+t.id)
+ }
+}
+function reading(t,p){
+ return `<div class="readtext"><h3>实践经验</h3><p>${esc(p.text)}</p>${p.method?'<h3>技术方案</h3><p>'+esc(p.method)+'</p>':''}</div>`
+}
+function preview(t){
+ const d=draftFor(t)
+ if(!d.text.trim())return write(t)
+ shell('预览投稿',`<div class="sheet pair">${report(t)}<section class="writing">${reading(t,d)}
+ <div class="notice">${icon('ShieldCheck')} 审核通过后，经验才会出现在个人经验池和公共技术地图。</div>
+ <div class="flex g12 wrap composeFoot">${action('edit','返回修改',t.id,'outline right')}${action('send','提交审核',t.id,'primary','Upload')}</div>
+ </section></div>`,3)
+}
+const stampTime=time=>new Date(time).toLocaleString('zh-CN',{hour12:false})
+function queue(){
+ const rows=tasks.filter(t=>(!viewer||t.o===viewer)&&state.items[t.id]).sort((a,b)=>Number(state.items[b.id].status==='待审核')-Number(state.items[a.id].status==='待审核')||state.items[b.id].time-state.items[a.id].time)
+ const list=rows.map(t=>{
+  const p=state.items[t.id]
+  return `<a class="taskrow" href="#${viewer?'post':'reviewing'}/${t.id}">${initial(t.o)}<span class="grow"><strong>${t.o}　${t.topic}</strong>　${t.id}<small>${stampTime(p.time)}</small>
+ <span class="taskDesc">${esc(p.text.slice(0,86))}</span></span><b class="${p.status==='已发布'?'up':p.status==='待修改'?'down':'blue'}">${p.status}</b>${icon('ChevronRight')}</a>`
+ }).join('')
+ shell(viewer?'我的投稿':'审核管理',`<div class="sheet inbox">${list||blank(viewer?'还没有投稿，点击「上传经验」开始。':'没有投稿。切换到成员身份，提交后再来审核。')}</div>`,0,viewer?addButton():action('identity','切换身份','','outline','UsersRound'))
+}
+function outcome(t,p){
+ const released=p.status==='已发布',sent=p.status==='待审核'
+ const heading=released?'经验已发布':sent?'已提交，等待审核':'请修改后重新提交'
+ const detail=released?'完整经验已存入 '+t.o+' 的经验池，摘要已同步至公共地图。'+(t.adopt?'个人地图已点亮「'+t.topic+'」。':'方案未采用，个人地图不新增点亮。'):sent?'投稿已存入本机的模拟审核列表。切换到审核人视角，继续本次演练。':'审核人已退回原投稿。修改后保留原任务 ID 和评测数据。'
+ const buttons=released?action('pool','查看个人经验池',t.id,'primary','Layers3')+action('map','查看公共地图',t.id,'outline','Network')+action('detail','经验详情',t.id,'outline','NotebookText')+action('personal','个人地图',t.id,'plain'):sent?action('asReviewer','切换为审核人并审核',t.id,'primary','ShieldCheck'):action('asWriter','修改并重新提交',t.id,'primary','SquarePen')
+ return `<section class="sheet outcome"><div class="statusIcon ${released?'done':''}">${icon(released?'CheckCheck':sent?'Inbox':'SquarePen')}</div><div class="grow"><h2>${heading}</h2><p>${detail}</p>${comment(p)}<div class="flex wrap g8">${buttons}</div></div></section>`
+}
+function inspectPost(t,p){
+ const canDecide=!viewer&&p.status==='待审核'
+ const actions=canDecide?`<label for="opinion">审核意见 <small>退回时必填</small></label><textarea id="opinion" placeholder="需要成员补充哪些信息？"></textarea><span id="reviewError" role="alert"></span>
+ <div class="flex wrap g8 composeFoot">${action('return','退回修改',t.id,'outline right')}${action('publish','通过并发布',t.id,'primary','Check')}</div>`:''
+ const history=p.events.map(e=>`<li><small>${stampTime(e.time)}</small>　${esc(e.label)}${e.msg?'<p>'+esc(e.msg)+'</p>':''}</li>`).join('')
+ shell(canDecide?'审核经验':'投稿详情',`${canDecide?'':outcome(t,p)}
+ <div class="sheet pair">${report(t)}<section class="writing"><div class="flex g8">${initial(t.o)}<b>${t.o}</b><small>${t.id}</small><b class="right blue">${p.status}</b></div>
+ ${reading(t,p)}${actions}</section></div>
+ <details class="historyLog" open><summary>投稿记录</summary><ul>${history}</ul></details>`,0,actionLink(viewer?'#inbox':'#review',viewer?'我的投稿':'审核列表','ArrowLeft','plain'))
+}
+function drawWorkflow(id){
+ const t=lookup(id),p=t&&state.items[id]
+ if(viewer&&page==='upload')return picker()
+ if(!t||viewer&&t.o!==viewer)return queue()
+ if(viewer&&(!p||p.status==='待修改')){
+  if(page==='write')return write(t)
+  if(page==='preview')return preview(t)
+ }
+ if(p)return inspectPost(t,p)
+ queue()
+}
+function changePost(t,k){
+ const p=state.items[t.id], time=Date.now()
+ let next,label,msg=''
+ if(k==='send'){
+  const draft=state.drafts[t.id]
+  if(t.o!==viewer||!draft?.text.trim()||p&&p.status!=='待修改')return
+  next={text:draft.text.trim(),method:draft.method.trim(),status:'待审核'}
+  delete state.drafts[t.id]
+  label=t.o+(p?' 重新提交':' 提交审核')
+ }else{
+  if(viewer||p?.status!=='待审核'||!$('#opinion'))return
+  msg=$('#opinion').value.trim()
+  if(k==='return'&&!msg){$('#reviewError').textContent='请说明需要修改的内容。';$('#opinion').focus();return}
+  next={...p,status:k==='return'?'待修改':'已发布',feedback:msg}
+  label='审核人'+(k==='return'?' 退回修改':' 审核通过并发布')
+ }
+ state.items[t.id]={...next,time,events:[...p?.events||[],{label,time,msg}]}
+ persist();updateRecords();go((viewer?'#post/':'#reviewing/')+t.id)
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-flow]')
+ if(!el)return
+ const {flow:k,task:id}=el.dataset,t=lookup(id)
+ if(k==='identity')show('切换演练身份',`<div class="userList">${['demo-a','demo-b','reviewer'].map(user=>action('switch',(user==='reviewer'?'演示审核人':user+'（成员）')+(state.user===user?'　当前身份':''),user,'outline',user==='reviewer'?'ShieldCheck':'UserRound')).join('')}${action('reset','重新演练','','plain','RefreshCw')}</div>`)
+ else if(k==='switch')switchUser(id)
+ else if(k==='reset')show('重新演练？',`<div class="userList">仅清除这个演练页里的草稿、投稿和审核记录，保留初始示例。<div class="flex g8">${htmlBtn('data-close','取消','','outline right')}${action('confirmReset','确认重置')}</div></div>`)
+ else if(k==='confirmReset'){state={items:{},drafts:{}};updateRecords();switchUser('demo-a')}
+ else if(!t)return
+ else if(k==='start')start(id)
+ else if(k==='sample'){
+  const field=$('#insight')
+  if(field.value.trim()&&!confirm('用示例替换当前的实践经验？'))return
+  field.value=t.example;$('#compose').oninput();field.focus()
+ }
+ else if(k==='backToTasks')go(state.items[id]?'#post/'+id:'#upload')
+ else if(k==='edit')go('#write/'+id)
+ else if(['send','return','publish'].includes(k))changePost(t,k)
+ else if(k==='asReviewer')switchUser('reviewer','#reviewing/'+id)
+ else if(k==='asWriter')switchUser(t.o,'#write/'+id)
+ else if(state.items[id]?.status==='已发布'){
+  const coords=coordinates(t.m,t.t)
+  const target={pool:home(t.o,'notes'),map:'#public/map'+coords,detail:recordLink(t),personal:home(t.o)+coords}
+  if(target[k])switchUser(t.o,target[k])
+ }
+})
+window.addEventListener('storage',e=>{
+ if(e.key===key&&e.newValue){
+  const other=JSON.parse(e.newValue)
+  state.items=other.items;state.drafts=other.drafts;updateRecords();route()
+ }
+})
+
 function search(){
  show('搜索全站',`<label class="searchbox">${icon('Search')}<input type="search" placeholder="搜索成员、技术点、实践或知识"></label><div class="results"></div>`)
  const input=modal.querySelector('input')
@@ -987,7 +1301,7 @@ function setUrl(){
 }
 function route(){
  if(modal.open)modal.close()
- const [path,query]=(location.hash.slice(1)||'public/map').split('?')
+ const [path,query]=(location.hash.slice(1)||'upload').split('?')
  params=new URLSearchParams(query)
  const parts=path.split('/').map(p=>{try{return decodeURIComponent(p)}catch{return ''}})
  const kind=parts.shift(),personal=kind==='member'||kind==='note'
@@ -1010,14 +1324,15 @@ function route(){
  panel.innerHTML=''
  drawHead()
  if((personal&&!members.has(owner))||(page==='note'&&!n)||(page==='module'&&picked<0)||(!owner&&['notes','history','eval'].includes(page)))page='missing'
- if(page==='map')drawMap()
+ if(['upload','write','preview','post','inbox','review','reviewing'].includes(page))drawWorkflow(parts[0])
+ else if(page==='map')drawMap()
  else if(page==='members')drawMembers()
  else if(page==='module')drawModule()
  else if(page==='library')drawLibrary()
  else if(page==='note')drawNote(n)
  else if(['notes','history','eval'].includes(page))drawPool()
  else section('未找到页面','请确认所查看的内容已合并，并使用最新的页面。',actionLink('#public/map','返回地图','Network'),'')
- document.title=(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Harness Lab'
+ document.title='公开演示 · '+(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Harness Lab'
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button')
@@ -1026,7 +1341,14 @@ document.addEventListener('click',e=>{
  if(modal.contains(el)&&el.hash&&el.getAttribute('href').startsWith('#'))modal.close()
  if(el.id==='search')search()
  else if('close' in d)modal.close()
-else if('filterPoint' in d)filterPoint(+d.filterPoint)
+ else if('new' in d)go(viewer?'#upload':'#review')
+ else if('download' in d){
+  const link=document.createElement('a')
+  link.download='experience.md'
+  link.href=URL.createObjectURL(new Blob([data.template],{type:'text/markdown;charset=utf-8'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ }else if('filterPoint' in d)filterPoint(+d.filterPoint)
  else if('mid' in d||'pt' in d||'dismiss' in d){
   const [m,t]=d.pt?d.pt.split('-').map(Number):[d.mid?+d.mid:-1,-1]
   picked=m
