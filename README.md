@@ -1,15 +1,7 @@
-# Harness Lab
+# Insight Hub
 
-Harness Lab 用一张技术地图串起模块、技术点和成员实践。这个公开演示包含 9 个模块、38 个技术点、6 条实践和 13 轮模拟评测。成员均为虚构，结果仅用于演示页面功能。
+[打开讨论台](https://lillyzhou.github.io/insight-hub/#library) · [团队讨论](https://github.com/Lillyzhou/insight-hub-data/discussions) · [私有技术地图](https://github.com/Lillyzhou/insight-hub-data/tree/codex/team-view)
 
-## 试试这三条路径
+请用获邀的 GitHub 账号发帖和回复。帖子、评论和正式投稿保存在私有仓库，公开页面仅链接到团队入口。
 
-- 在「技术地图」中选「上下文管理 → 上下文压缩」，对比不同做法对输入用量和任务通过率的影响。
-- 在「成员 Harness」中打开「示例成员 A」，从「迭代」回看 v1.2 至 v1.4，切换到「评测」对照基线轮与采用轮。
-- 在「知识库」中搜索「复盘」，查看独立于技术点的分享。
-
-## 本地打开
-
-下载 `index.html` 后用浏览器打开即可。页面包含展示所需的样式、脚本和示例数据，不依赖内网、登录、外部接口或构建工具。
-
-这是只读演示页。请勿在公开仓库或讨论区提交内部评测、真实成员信息和访问凭据。
+[模拟投稿](https://lillyzhou.github.io/insight-hub/#upload)和[示例技术地图](https://lillyzhou.github.io/insight-hub/#public/map)使用虚构数据。模拟操作仅保存在当前浏览器，请勿输入内部信息。

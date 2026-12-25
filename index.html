@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Insight Hub 模拟投稿、审核与发布。请使用示例数据，操作仅保存在当前浏览器。"><title>投稿与审核演练 | Insight Hub</title>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Insight Hub 团队讨论入口与实践示例。团队成员请通过 GitHub 登录后分享经验。"><title>讨论台 | Insight Hub</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -542,6 +542,29 @@ dialog.wideForm{width:min(740px,95vw)}
 @media(max-width:390px){.identity .avatar,.taskrow .moduleGlyph,.topAdd .ic{display:none}.flowSteps i{width:9px}.headRight{gap:4px}.footSim>.ic{display:none}}
 
 .brand .simText{font-size:11px;letter-spacing:0;color:#725010;background:#fff3d9;border-radius:5px;padding:2px 6px}@media(max-width:1090px){.brand .simText{display:none}}@media(min-width:741px) and (max-width:940px){.brand>span:nth-child(2){display:none}}
+.teamDoor{margin-bottom:32px}
+#findReport p .plain{display:inline-flex}
+.postChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.postChoice{display:flex;gap:13px;align-items:flex-start;padding:24px 20px}
+.postChoice+.postChoice{border-left:1px solid var(--rule)}
+.postChoice:hover{background:#f8faff;color:var(--blue)}
+.postChoice:focus-visible{outline-offset:-4px}
+.postChoice b{font-size:16px}
+.postChoice small{display:block;line-height:1.75;margin-top:5px;font-size:13px}
+.postChoice>.ic{margin:3px 0 0 auto;color:#667591}
+.teamLinks{gap:8px;padding:13px 20px;border-top:1px solid var(--rule);background:#fafbfe;color:var(--muted);font-size:13px}
+.teamLinks a{margin-left:12px;gap:3px}
+.publicExamples{font-size:18px;margin-bottom:13px}
+@media(max-width:900px){
+ .postChoices{grid-template-columns:1fr}
+ .postChoice{padding:16px;align-items:center}
+ .postChoice+.postChoice{border-left:0;border-top:1px solid var(--rule)}
+ .postChoice small{margin-top:2px}
+ .teamLinks{padding:10px 15px}
+ .teamLinks a{margin-left:0}
+ .teamDoor{margin-bottom:22px}
+}
+@media(max-width:520px){.teamLinks>span,.teamLinks>.ic{display:none}.teamLinks{gap:18px}}
 </style>
 </head>
 <body>
@@ -820,7 +843,7 @@ function publicPractices(m,t){
  const empty=filtered?'「'+esc(point(m,t))+'」暂无成员实践。':'暂无相关实践，可以上传第一条经验。'
  return `<h3 class="section">成员实践 <small>${groups.length} 个问题</small>
  ${filtered?htmlBtn('data-filter-point="-1"','看全部','','plain clearPoint'):''}
- ${viewer?htmlBtn('data-new="note"','上传经验','Plus','plain right'):''}</h3>
+ ${viewer?htmlBtn('data-new="note"','模拟投稿','Plus','plain right'):''}</h3>
  ${visible.map(g=>questionPreview(g,filtered)).join('')||blank(empty)}
  ${groups.length>visible.length?actionLink(moduleUrl(m,-1),'查看全部 '+groups.length+' 个问题','ListTree','plain seeAll'):''}`
 }
@@ -933,19 +956,35 @@ function section(title,desc,tools,body){
 }
 const options=(items,value)=>items.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(x)}</option>`).join('')
 const external=(url,name)=>safeURL(url)?`<a class="ext" href="${esc(safeURL(url))}" target="_blank" rel="noopener noreferrer">${esc(name)} ${icon('ArrowUpRight')}</a>`:esc(name)
+const teamRepo='https://github.com/Lillyzhou/insight-hub-data'
+function teamLink(path,label,style='plain'){
+ return `<a class="${style}" href="${teamRepo}/${path}" target="_blank" rel="noopener noreferrer">${label} ${icon('ArrowUpRight')}</a>`
+}
 function drawLibrary(){
  let q=params.get('q')||'',filterType='',filterTag=''
  const kinds=data.map.types
- section('公共知识库','团队分享的论文、博客、开源项目与技术资料。','',`
+ const prompts=[
+  ['show-and-tell','SquarePen','分享实践','分享实验发现，记录踩过的坑。'],
+  ['q-a','CircleHelp','提问求助','说说难点，标记有用的答案。'],
+  ['general','UsersRound','自由讨论','聊想法，推荐论文或开源项目。']
+ ]
+ section('讨论台','用受邀的 GitHub 账号参与，内容仅团队可见。',teamLink('discussions','查看全部讨论','primary'),`
+ <div class="booklist teamDoor">
+ <div class="postChoices">${prompts.map(([category,glyph,title,desc],i)=>teamLink('discussions/new?category='+category,
+  `<span class="bookIcon tone${[4,2,3][i]}">${icon(glyph)}</span><span><b>${title}</b><small>${desc}</small></span>`,'postChoice')).join('')}</div>
+ <div class="teamLinks flex wrap">${icon('ShieldCheck')}<span>团队专区</span>
+ ${teamLink('tree/codex/team-view','团队技术地图')}${teamLink('blob/main/README.md','正式投稿指南')}</div>
+ </div>
+ <h2 class="publicExamples">公开示例</h2>
  <div class="filters">
- <label class="find">${icon('Search')}<input id="term" type="search" placeholder="搜索标题、内容或分享人" value="${esc(q)}"></label>
+ <label class="find">${icon('Search')}<input id="term" type="search" placeholder="搜索示例或分享人" value="${esc(q)}"></label>
  <select aria-label="资料类型" id="kind"><option value="">全部类型</option>${options(kinds,filterType)}</select>
- <select aria-label="知识标签" id="label"><option value="">全部标签</option>${options([...data.map.tags,'无标签'],filterTag)}</select>
+ <select aria-label="示例标签" id="label"><option value="">全部标签</option>${options([...data.map.tags,'无标签'],filterTag)}</select>
  </div>
  <div class="booklist" id="shelf"></div>`)
  const fill=()=>{
  const arr=books.filter(b=>(!filterType||b.type===filterType)&&(!filterTag||(b.tag||'无标签')===filterTag)&&[b.title,b.idea,b.tag,b.o,nameOf(b.o)].join(' ').toLowerCase().includes(q.toLowerCase().trim()))
- $('#shelf').innerHTML=`<div class="shelfhead"><span>知识条目　${arr.length}</span><span>标签</span><span>分享人</span></div>`+ (arr.map(b=>`<article class="book">
+ $('#shelf').innerHTML=`<div class="shelfhead"><span>技术分享　${arr.length}</span><span>标签</span><span>分享人</span></div>`+ (arr.map(b=>`<article class="book">
  <div class="bookMain"><span class="bookIcon tone${kinds.indexOf(b.type)}">${icon(b.type==='开源'?'FolderGit2':b.type==='论文'?'FileText':b.type==='博客'?'BookOpen':'BookMarked')}</span>
  <div><div class="byline">${esc(b.type)}</div>
  <h3>${external(b.url,b.title)}</h3><p>${esc(b.idea)}</p></div></div>
@@ -983,19 +1022,19 @@ function show(title,body,mode=''){
 }
 
 const navLink=(url,label,ic,on)=>actionLink(url,label,ic,'mainlink'+(on?' here':''))
-const addButton=()=>!viewer?'':htmlBtn('data-new="note"','上传经验','Plus','primary')
+const addButton=()=>!viewer?'':htmlBtn('data-new="note"','模拟投稿','Plus','primary')
 const versionSelect=()=>releases.length?`<label class="versions">截至 <select id="version" aria-label="截至版本">${options(releases,releases[release])}</select></label>`:''
 function drawHead(){
  head.innerHTML=`<a class="brand" href="#public/map">${logo}<span>Insight Hub</span><small class="simText">演示</small></a>
  <nav class="mainnav" aria-label="主导航">
  ${navLink('#public/map','技术地图','Network',!owner&&['map','module'].includes(page))}
- ${navLink('#library','知识库','LibraryBig',page==='library')}
+ ${navLink('#library','讨论台','UsersRound',page==='library')}
  ${navLink(viewer?home(viewer):'#members',viewer?'我的 Harness':'成员 Harness','Layers3',owner||page==='members')}
  ${viewer?navLink('#inbox','我的投稿','Inbox',['inbox','post'].includes(page)):navLink('#review','审核管理','ShieldCheck',['review','reviewing'].includes(page))}
  </nav>
  <div class="flex headRight">
  ${htmlBtn('id="search" aria-label="搜索"','','Search','action')}
- ${viewer?htmlBtn('data-new="note"','上传经验','Plus','primary topAdd'):''}
+ ${viewer?htmlBtn('data-new="note"','模拟投稿','Plus','primary topAdd'):''}
  <button class="identity" data-flow="identity" aria-label="切换演练身份">${viewer?initial(viewer):icon('ShieldCheck')}${viewer||'审核人'}${icon('ChevronDown')}</button>
  </div>`
 
@@ -1126,9 +1165,9 @@ function shell(title,content,step=0,aside=''){
 }
 function picker(){
  const rows=tasks.filter(t=>t.o===viewer)
- shell('上传经验',`<div class="sheet picker">
+ shell('模拟投稿',`<div class="sheet picker">
  <form id="findReport"><label for="rid">评测任务 ID</label>
- <p>输入任务 ID，或选择下方的模拟任务。平台会带入评测结果和代码版本。</p>
+ <p>输入模拟任务 ID，或选择下方的示例。真实经验请到 ${teamLink('discussions','团队讨论台','plain')} 分享。</p>
  <div class="findRow"><input id="rid" placeholder="例如 ${rows[0].id}" autocomplete="off" maxlength="64" required><button class="primary">获取报告 ${icon('ArrowRight')}</button></div>
  <div id="missing" role="alert"></div></form>
  <div class="recent"><h2>我的模拟评测</h2>
@@ -1191,7 +1230,7 @@ function queue(){
   return `<a class="taskrow" href="#${viewer?'post':'reviewing'}/${t.id}">${initial(t.o)}<span class="grow"><strong>${t.o}　${t.topic}</strong>　${t.id}<small>${stampTime(p.time)}</small>
  <span class="taskDesc">${esc(p.text.slice(0,86))}</span></span><b class="${p.status==='已发布'?'up':p.status==='待修改'?'down':'blue'}">${p.status}</b>${icon('ChevronRight')}</a>`
  }).join('')
- shell(viewer?'我的投稿':'审核管理',`<div class="sheet inbox">${list||blank(viewer?'还没有投稿，点击「上传经验」开始。':'没有投稿。切换到成员身份，提交后再来审核。')}</div>`,0,viewer?addButton():action('identity','切换身份','','outline','UsersRound'))
+ shell(viewer?'我的投稿':'审核管理',`<div class="sheet inbox">${list||blank(viewer?'还没有投稿，点击「模拟投稿」开始。':'没有投稿。切换到成员身份，提交后再来审核。')}</div>`,0,viewer?addButton():action('identity','切换身份','','outline','UsersRound'))
 }
 function outcome(t,p){
  const released=p.status==='已发布',sent=p.status==='待审核'
@@ -1274,7 +1313,7 @@ window.addEventListener('storage',e=>{
 })
 
 function search(){
- show('搜索全站',`<label class="searchbox">${icon('Search')}<input type="search" placeholder="搜索成员、技术点、实践或知识"></label><div class="results"></div>`)
+ show('搜索全站',`<label class="searchbox">${icon('Search')}<input type="search" placeholder="搜索示例成员、技术点、实践或资料"></label><div class="results"></div>`)
  const input=modal.querySelector('input')
  input.oninput=()=>{
   const q=input.value.trim().toLowerCase()
@@ -1284,7 +1323,7 @@ function search(){
   for(const o of logins)if(matches(o,nameOf(o)))hits.push(row(home(o),nameOf(o),'@'+o))
   modules.forEach(([name,,points],m)=>points.forEach((p,t)=>{if(matches(name,p))hits.push(row('#public/map'+coordinates(m,t),p,name))}))
   for(const n of records)if(matches(n.module,n.topic,n.issue,n.title,n.idea,n.version,n.result,n.reflection,n.limit,n.o,nameOf(n.o),...n.rounds.flatMap(Object.values)))hits.push(row(recordLink(n),n.title,n.topic+' · '+nameOf(n.o)+' @'+n.o+' · '+n.version))
-  for(const b of books)if(matches(b.type,b.title,b.tag,b.idea,b.o,nameOf(b.o)))hits.push(row('#library?q='+enc(b.title),b.title,'知识库 · '+b.type))
+  for(const b of books)if(matches(b.type,b.title,b.tag,b.idea,b.o,nameOf(b.o)))hits.push(row('#library?q='+enc(b.title),b.title,'公开示例 · '+b.type))
   $('.results').innerHTML=hits.join('')||blank('没有匹配的结果。')
  }
  input.oninput()
@@ -1301,7 +1340,7 @@ function setUrl(){
 }
 function route(){
  if(modal.open)modal.close()
- const [path,query]=(location.hash.slice(1)||'upload').split('?')
+ const [path,query]=(location.hash.slice(1)||'library').split('?')
  params=new URLSearchParams(query)
  const parts=path.split('/').map(p=>{try{return decodeURIComponent(p)}catch{return ''}})
  const kind=parts.shift(),personal=kind==='member'||kind==='note'
@@ -1332,7 +1371,7 @@ function route(){
  else if(page==='note')drawNote(n)
  else if(['notes','history','eval'].includes(page))drawPool()
  else section('未找到页面','请确认所查看的内容已合并，并使用最新的页面。',actionLink('#public/map','返回地图','Network'),'')
- document.title='公开演示 · '+(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Insight Hub'
+ document.title=(page==='library'?'':'公开演示 · ')+(main.querySelector('h1')?.textContent||(owner?nameOf(owner)+' 的 Harness':'公共技术地图'))+' | Insight Hub'
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button')
