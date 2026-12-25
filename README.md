@@ -1,6 +1,8 @@
 # Insight Hub
 
-[打开在线演示](https://lillyzhou.github.io/insight-hub/) · 网页演练数据仅保存在当前浏览器。
+[打开 Insight Hub](https://lillyzhou.github.io/insight-hub/) · [团队讨论台](https://github.com/Lillyzhou/insight-hub-data/discussions) · [内部投稿指南](https://github.com/Lillyzhou/insight-hub-data#readme)
+
+团队成员请用获邀的 GitHub 账号进入私有讨论台分享实践、提问或回复。内部经验请按私有仓库的投稿指南提交。此仓库和网页示例公开可见，模拟投稿只保存在当前浏览器。
 
 每次提交一条实践经验或一条公共知识。成员使用 GitHub 账号投稿，工具先同步技术地图、模板和规则，再生成草稿。提交时只推送预览中的一份 JSON，仓库管理员在 GitHub 审核和合并。无需 Coding Agent。
 
@@ -21,7 +23,7 @@
 
 演练使用独立的本地 Git 远端和模拟身份 @demo，保存在 `~/.harness-lab/demo`。演练提交后可扮演审核人合并，再次投稿就能选择修订自己的记录。演练内容不会上传到团队仓库。
 
-## 正式使用
+## 命令行工具使用说明
 
 默认仓库 `Lillyzhou/insight-hub` 公开可读，请勿向其推送内部数据。团队内部投稿请在初始化时通过 `--repo 组织名/私有仓库名` 指定私有仓库。首次使用需要目标仓库的分支写入权限，并登录 GitHub CLI。仓库根目录下可直接使用 `./harness-lab`，也可用 `uv tool install .` 或 `pipx install .` 安装后从任意项目运行。
 
